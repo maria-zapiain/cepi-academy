@@ -420,7 +420,7 @@
       <p><b>Maria Zapiain</b>, Senior Instructional Designer<br><a href="mailto:maria.zapiain@sfbu.edu">maria.zapiain@sfbu.edu</a></p>
       <p><b>Andrew Rothman</b>, Instructional Designer<br><a href="mailto:andrew.rothman@sfbu.edu">andrew.rothman@sfbu.edu</a></p>
     </div>
-    <a class="btn white" href="https://sfbu.instructure.com/courses/2560" target="_top">Back to the CEPI Academy home</a>
+    <a class="btn white" href="https://sfbu.instructure.com/courses/2578" target="_top">Back to the CEPI Academy home</a>
   </footer>
   </div>
 </div>
@@ -1164,8 +1164,8 @@ Keep my requirements and standard exactly as they are: do not add, remove or sof
     <div class="l-done">
       <h3>Submit your revised assignment</h3>
       <p>Upload your revised assignment as a Word file or PDF, with a short note naming what you changed in the Purpose, Task and Criteria and why. Use a real assignment from a course you teach, never a practice file.</p>
-      <p style="margin-top:12px">You have two attempts: you&rsquo;ll get feedback, then one chance to revise.</p>
-      <p style="margin-top:16px"><a class="btn" href="https://sfbu.instructure.com/courses/2560/assignments" target="_top">Open the assignment in Canvas</a></p>
+      <p style="margin-top:12px">Submit it with Canvas&rsquo;s <strong>Start Assignment</strong> button on the assignment page. You have two attempts: you&rsquo;ll get feedback, then one chance to revise.</p>
+      <p style="margin-top:16px"><a class="btn" href="https://sfbu.instructure.com/courses/2578/assignments/53137" target="_top">Go to the assignment page</a></p>
     </div>
     <div class="l-done">
       <h3>That&rsquo;s the last required step</h3>
@@ -1254,7 +1254,7 @@ Keep my requirements and standard exactly as they are: do not add, remove or sof
     <span class="tag-eyebrow t-teal">What&rsquo;s next</span>
     <h2>Choose your next CEPI Academy training</h2>
     <p>Head back to the CEPI Academy home to pick your next training, or to share what you changed on the reflection board.</p>
-    <a class="btn" href="https://sfbu.instructure.com/courses/2560" target="_top">Go to the CEPI Academy home <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+    <a class="btn" href="https://sfbu.instructure.com/courses/2578" target="_top">Go to the CEPI Academy home <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
   </section>
   
   <footer class="help">
@@ -1300,6 +1300,29 @@ Keep my requirements and standard exactly as they are: do not add, remove or sof
     var h=v.querySelector('h1'); h.focus(); h.scrollIntoView({block:'start'});
   });
   show(false);
+
+  /* ---------- inside Canvas, module links open the matching Canvas page ----------
+     Each Canvas page embeds this file at its own #ending and height. Switching views
+     inside one frame would put a long module in a shorter frame, so when embedded,
+     links to another view go to that view's Canvas page instead. Opened on its own
+     (the new-tab link), the file keeps switching views in place. */
+  var CANVAS={
+    'home':'https://sfbu.instructure.com/courses/2578/pages/tilt-training-home',
+    'module-1':'https://sfbu.instructure.com/courses/2578/pages/what-is-tilt-and-why-it-matters',
+    'module-2':'https://sfbu.instructure.com/courses/2578/pages/purpose',
+    'module-3':'https://sfbu.instructure.com/courses/2578/pages/task',
+    'module-4':'https://sfbu.instructure.com/courses/2578/pages/criteria',
+    'module-5':'https://sfbu.instructure.com/courses/2578/assignments/53137',
+    'module-6':'https://sfbu.instructure.com/courses/2578/pages/optional-build-it-in-canvas'
+  };
+  var embedded=false;
+  try{ embedded=(window.self!==window.top); }catch(e){ embedded=true; }
+  if(embedded){
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      var id=a.getAttribute('href').slice(1);
+      if(CANVAS[id]){ a.href=CANVAS[id]; a.target='_top'; }
+    });
+  }
 
   /* ---------- picker on the training home ---------- */
   var ans=document.getElementById('answer');
