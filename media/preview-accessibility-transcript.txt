@@ -1,0 +1,4 @@
+Digital Accessibility — preview
+CEPI Academy, San Francisco Bay University
+
+Digital Accessibility training. The file you just posted looks perfect on your screen. That isn't where most of your students will open it. So bring something real: weekly directions, a handout, a project brief, whatever your students open most. You'll give it a structure a screen reader can follow, and a student can skim in seconds. And alt text that carries what the image is teaching, not just what it shows. By the end, it isn't an exercise. It's your file, fixed, back in your course. Same material, same chance to use it. Nothing in the way.
