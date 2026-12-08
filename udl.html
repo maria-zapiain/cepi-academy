@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing for Every Learner | CEPI Academy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>:root{--navy:#1b2450;--blue:#253069;--teal:#006271;--plum:#513b75;--gold:#e0af6a;--ink:#1a2131;--body:#3a4557;--muted:#5b6678;--line:#e2e7f1;--canvas:#f5f6fa;--serif:"IBM Plex Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--body);font:17px/1.65 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+#home h1,#home h2,#home h3,#home h4{color:var(--ink);margin:0;line-height:1.25}
+#home p{margin:0}
+#home a{color:var(--blue)}
+#home :focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+#home .dark :focus-visible{outline-color:var(--gold)}
+#home .w{max-width:1120px;margin:0 auto;padding:0 28px}
+#home svg{width:20px;height:20px;flex:none}
+#home .dark{color:#e4e0f4;background:radial-gradient(800px 460px at 90% -10%,rgba(122,88,170,.6),transparent 65%),linear-gradient(125deg,#1b2450 0%,#322a63 55%,#513b75 100%)}
+#home .dark h1,#home .dark h2,#home .dark h3{color:#fff}
+#home .hero{padding:56px 0 60px;border-left:7px solid var(--gold)}
+#home .walk{display:flex;gap:12px;max-width:62ch;margin:0 0 26px;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.1)}
+#home .walk svg{margin-top:4px;color:var(--gold)}
+#home .walk b{color:#fff}
+#home .kick{font-size:16px;color:#cfc8ea;margin-bottom:12px}
+#home h3{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.2px;line-height:1.3}
+#home h4{font-size:17px;font-weight:700;color:var(--ink)}
+#home .kicker{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;border:1px solid;border-radius:999px;padding:3px 13px;margin:0 0 12px}
+#home .k-teal{background:#e3f1f2;color:#00545f;border-color:#bcdde0}
+#home .k-blue{background:#eef1f8;color:#253069;border-color:#ccd5ea}
+#home .k-plum{background:#f3effa;color:#49306e;border-color:#ddd2ee}
+#home .k-amber{background:#fbf2e2;color:#75530f;border-color:#ecd9b0}
+#home .sec-h{border-bottom:2px solid #cfdae9;padding-bottom:10px;margin:0 0 18px}
+#home h1{font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-1px;line-height:1.08}
+#home .lede{font-size:19px;margin:18px 0 20px;max-width:54ch}
+#home .btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;border-radius:10px;padding:13px 24px;font-weight:700;text-decoration:none}
+#home .btn:hover{background:#00505d}
+#home .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#home .btn.out{background:#fff;color:var(--navy);border:2px solid #8b93b3;padding:11px 22px}
+#home .btn.out:hover{background:#fff;border-color:var(--plum)}
+#home .btn.gold{background:var(--gold);color:#1a2131}
+#home .btn.gold:hover{background:#ebc185}
+#home .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:24px 0 0;font-size:16px}
+#home .facts li{display:flex;align-items:center;gap:8px}
+#home nav{background:#fff;border-bottom:1px solid var(--line)}
+#home nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:14px;padding-bottom:14px}
+#home .onpage-h{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+#home nav a{color:var(--blue);font-size:16px;font-weight:400;text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+#home nav a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+#home section.s{padding:64px 0;scroll-margin-top:8px}
+#home section.alt{background:var(--canvas)}
+#home .head{margin-bottom:30px}
+#home .head>p{max-width:800px}
+#home .eye{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin-bottom:8px}
+#home .head h2{font:400 26px/1.3 var(--serif);color:#00304F}
+#home .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+#home .side{border-radius:16px;padding:24px;border:1px solid var(--line);background:var(--canvas)}
+#home .side.with{background:#eef7f7;border-color:#b9dcd9}
+#home .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+#home .with .tag{color:var(--teal)}
+#home .prompt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);font-weight:600;margin-bottom:16px}
+#home .side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#home .side li{display:flex;gap:10px;align-items:center;font-size:16px}
+#home .q{width:22px;height:22px;border-radius:50%;background:#e1e4ee;color:var(--ink);display:grid;place-items:center;font-size:16px;font-weight:700;flex:none}
+#home .with li svg{color:var(--teal)}
+#home .arrow{align-self:center;width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center}
+#home .note{margin:26px 0 0;border-left:4px solid var(--plum);padding:4px 0 4px 18px;max-width:800px}
+#home .pers{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#home .pers li{border-top:4px solid var(--teal);padding-top:14px}
+#home .pers li:nth-child(2){border-color:var(--blue)}
+#home .pers li:nth-child(3){border-color:var(--plum)}
+#home .pers li:nth-child(4){border-color:#a97a35}
+#home .pers h3{margin-bottom:4px}
+#home .pers p{font-size:16px;color:var(--muted)}
+#home .loop{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:16px}
+#home .loop li{display:flex;gap:14px;padding:20px 22px}
+#home .loop li+li{border-left:1px solid var(--line)}
+#home .loop .i{width:42px;height:42px;border-radius:12px;background:#f0ecf8;color:var(--plum);display:grid;place-items:center;flex:none}
+#home .loop p{font-size:16px;color:var(--muted);line-height:1.5}
+#home .sub{margin-bottom:16px}
+#home .side h3{margin-bottom:12px}
+#home .path{list-style:none;margin:0;padding:0}
+#home .path li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding-bottom:14px}
+#home .path li:not(:last-child)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:#c9c2de}
+#home .dot{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--plum);color:var(--plum);display:grid;place-items:center;font-weight:700;margin-top:12px}
+#home .path li:not(:last-child)::before{top:60px}
+#home .path li:first-child .dot{background:var(--plum);color:#fff}
+#home .step{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+#home .step h4 span{font-weight:400;font-size:16px;color:var(--muted);margin-left:10px}
+#home .step p{font-size:16px}
+#home .get{background:#f6f3fb;border-radius:10px;padding:8px 14px;font-size:16px;line-height:1.4;color:var(--ink);font-weight:600}
+#home .get small{display:block;font-size:16px;font-weight:400;color:var(--plum)}
+#home .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+#home .card h3{margin-bottom:16px}
+#home .ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#home .ticks li{display:flex;gap:12px}
+#home .ticks svg{color:var(--teal);margin-top:3px}
+#home .ready{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#home .three{list-style:none;margin:0;padding:0}
+#home .three .i{font-weight:700}
+#home .ready .card .i{width:46px;height:46px;border-radius:12px;background:#eef7f7;color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+#home .ready h3{margin-bottom:6px}
+#home .ready p{font-size:16px}
+#home .simple{list-style:none;margin:0;padding:0;max-width:800px}
+#home .simple li{display:flex;gap:16px;padding:16px 0;border-top:1px solid #d6d9e6}
+#home .simple li:last-child{border-bottom:1px solid #d6d9e6}
+#home .simple svg{color:var(--plum);margin-top:3px}
+#home .simple b{color:var(--ink)}
+#home .out{margin-top:20px;max-width:800px}
+#home .out summary{cursor:pointer;font-weight:700;color:var(--blue);padding:8px 0}
+#home .out ul{margin:6px 0 0;padding-left:22px}
+#home .out li{margin-bottom:6px}
+#home .cta{padding:48px 0}
+#home .cta .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px}
+#home .cta h2{font:400 26px/1.3 var(--serif);margin-bottom:6px}
+#home footer{padding:36px 0 44px;background:var(--canvas)}
+#home footer h2{font:400 26px/1.3 var(--serif);color:#00304F}
+#home footer .sec-h{margin-bottom:12px}
+#home footer .two{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:16px;font-size:16px}
+@media (max-width:900px){#home .pers{grid-template-columns:1fr 1fr}
+#home .ready,#home .loop{grid-template-columns:1fr}
+#home .loop li+li{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){#home .w{padding:0 18px}
+#home section.s{padding:44px 0}
+#home .hero{padding:36px 0 40px}
+#home .compare{grid-template-columns:1fr}
+#home .arrow{justify-self:center;transform:rotate(90deg)}
+#home .pers{grid-template-columns:1fr}
+#home .path li{grid-template-columns:36px minmax(0,1fr);gap:12px}
+#home .dot{width:36px;height:36px}
+#home .path li:not(:last-child)::before{left:17px;top:48px}
+#home .step{grid-template-columns:1fr;gap:10px;padding:14px 16px}
+#home .step h4 span{display:block;margin:0}}
+:root{--navy:#1b2450;--blue:#253069;--teal:#006271;--plum:#513b75;--gold:#e0af6a;--ink:#1a2131;--body:#3a4557;--muted:#5b6678;--line:#e2e7f1;--canvas:#f5f6fa;--serif:"IBM Plex Serif",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+#learn{margin:0;background:var(--canvas);color:var(--body);font:17px/1.65 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+#learn h1,#learn h2,#learn h3,#learn h4{color:var(--ink);line-height:1.25;margin:0}
+#learn p{margin:0 0 14px}
+#learn a{color:var(--blue)}
+#learn :focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+#learn .dark :focus-visible{outline-color:var(--gold)}
+#learn h2:focus{outline:none}
+#learn .w{max-width:1120px;margin:0 auto;padding:0 28px}
+#learn svg{width:20px;height:20px;flex:none}
+#learn .dark{color:#e4e0f4;background:radial-gradient(700px 340px at 92% -20%,rgba(122,88,170,.6),transparent 65%),linear-gradient(125deg,#1b2450 0%,#322a63 55%,#513b75 100%)}
+#learn header{border-left:7px solid var(--gold);padding:18px 0 22px}
+#learn header .back{display:inline-block;color:#fff;font-size:16px;margin-bottom:12px;text-underline-offset:4px}
+#learn h3{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.2px;line-height:1.3}
+#learn h4{font-size:17px;font-weight:700;color:var(--ink)}
+#learn .kicker{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;border:1px solid;border-radius:999px;padding:3px 13px;margin:0 0 12px}
+#learn .k-teal{background:#e3f1f2;color:#00545f;border-color:#bcdde0}
+#learn .k-blue{background:#eef1f8;color:#253069;border-color:#ccd5ea}
+#learn .k-plum{background:#f3effa;color:#49306e;border-color:#ddd2ee}
+#learn .k-amber{background:#fbf2e2;color:#75530f;border-color:#ecd9b0}
+#learn .sec-h{border-bottom:2px solid #cfdae9;padding-bottom:10px;margin:0 0 18px}
+#learn header h1{color:#fff;font-size:clamp(21px,2.4vw,27px);font-weight:600;letter-spacing:-.4px}
+#learn .hud{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px;font-size:16px;font-weight:600;color:#fff}
+#learn .bar{flex:1 1 200px;height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+#learn .bar i{display:block;height:100%;width:0;background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){#learn .bar i{transition:width .5s}}
+#learn main{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:24px;align-items:start}
+#learn main.w{padding-top:28px;padding-bottom:44px}
+#learn .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:0 14px 36px rgba(27,36,80,.07)}
+#learn .panel h2{font:400 22px/1.3 var(--serif);color:#00304F}
+#learn .win h2{margin-bottom:8px}
+#learn .panel h3{margin:30px 0 10px}
+#learn button,#learn .btn{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;padding:11px 22px;border:1px solid #8b93b3;background:#fff;color:var(--ink)}
+#learn button:hover{border-color:var(--plum)}
+#learn .go{background:var(--teal);border-color:var(--teal);color:#fff}
+#learn .go:hover{background:#00505d;border-color:#00505d}
+#learn .link{border:0;background:none;padding:8px 2px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#learn .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px}
+#learn .map{list-style:none;margin:22px 0 0;padding:0}
+#learn .map li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 110px;gap:18px;align-items:center;padding:14px 0}
+#learn .map li:not(:last-child)::after{content:"";position:absolute;left:23px;top:calc(50% + 28px);height:calc(100% - 56px);width:2px;background:#c9c2de}
+#learn .node{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#fff;border:2px solid #b8bdd3;color:var(--muted)}
+#learn .open .node{background:var(--plum);border-color:var(--plum);color:#fff;box-shadow:0 0 0 4px #eee9f7}
+#learn .done .node{background:var(--teal);border-color:var(--teal);color:#fff}
+#learn .map h3{margin:0}
+#learn .map p{margin:0;font-size:16px;line-height:1.5}
+#learn .map .get{color:var(--muted)}
+#learn .map .act{justify-self:end}
+#learn .state{display:flex;gap:6px;align-items:center;font-size:16px;font-weight:600;color:var(--muted)}
+#learn .state svg{width:16px;height:16px}
+#learn .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;margin:0 0 26px}
+#learn .steps li{border-top:4px solid #dcdfeb;padding-top:8px;font-size:16px;font-weight:600;color:var(--muted)}
+#learn .steps li.was{border-color:var(--teal);color:var(--teal)}
+#learn .steps li[aria-current]{border-color:var(--plum);color:var(--plum)}
+#learn label,#learn legend{display:block;font-weight:700;color:var(--ink);margin:18px 0 6px;padding:0}
+#learn .hint{font-size:16px;color:var(--muted);margin:-2px 0 8px}
+#learn input[type=text],#learn textarea{width:100%;font:inherit;color:var(--ink);border:1px solid #8b93b3;border-radius:10px;padding:11px 14px;background:#fff}
+#learn fieldset{border:0;margin:0;padding:0}
+#learn fieldset:not(.checks){margin-top:22px}
+#learn fieldset:not(.checks) legend{margin-top:0}
+#learn .chips{display:flex;flex-wrap:wrap;gap:10px}
+#learn .chips label{margin:0;font-weight:600;display:flex;gap:8px;align-items:center;border:1px solid #8b93b3;border-radius:10px;padding:7px 18px;cursor:pointer}
+#learn .chips label:has(:checked){background:#f0ecf8;border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+#learn .chips input,#learn .checks input{accent-color:var(--plum);width:18px;height:18px;margin:0;flex:none}
+#learn .checks{background:var(--canvas);border-radius:12px;padding:6px 18px 14px;margin-top:20px}
+#learn .checks label{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:10px 0 0}
+#learn .checks input{margin-top:5px}
+#learn .err{color:#8f2f27;font-weight:700;margin:14px 0 0}
+#learn .err:empty{margin:0}
+#learn .privacy{display:flex;gap:12px;background:#eef1f8;border-radius:12px;padding:14px 18px;margin:20px 0 4px;font-size:16px;line-height:1.55}
+#learn .privacy svg{color:var(--blue);margin-top:3px}
+#learn .privacy b{color:var(--ink)}
+#learn .video{position:relative;padding-top:56.25%;background:var(--navy);border-radius:14px;overflow:hidden}
+#learn .video iframe,#learn .video video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--navy)}
+#learn details{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
+#learn summary{cursor:pointer;padding:13px 18px;font-weight:700;color:var(--ink)}
+#learn details>div{padding:0 18px 6px}
+#learn .lenses{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#learn .lenses li{border-radius:12px;padding:16px;background:#f6f3fb;font-size:16px;line-height:1.5}
+#learn .lenses li:nth-child(2){background:#eef7f7}
+#learn .lenses li:nth-child(3){background:#eef1f8}
+#learn .lenses h4{margin:0 0 4px}
+#learn .lenses span{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+#learn table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+#learn th{text-align:left;padding:8px 14px;border-bottom:2px solid var(--ink);color:var(--ink)}
+#learn td{vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line);width:50%}
+#learn .rule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#learn .rule div{border-radius:12px;padding:16px 18px;border:2px solid #b9dcd9;background:#eef7f7}
+#learn .rule div+div{border-color:#cfc6e6;background:#f6f3fb}
+#learn .rule h4{margin:0 0 4px}
+#learn .rule p{margin:0;font-size:16px}
+#learn .stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:16px;font-weight:700;color:var(--teal);margin:6px 0 8px}
+#learn .pips{display:flex;gap:6px;list-style:none;margin:0 0 16px;padding:0}
+#learn .pips li{flex:1;height:8px;border-radius:99px;background:#dcdfeb}
+#learn .pips li.y{background:var(--teal)}
+#learn .pips li.n{background:#b04a41}
+#learn .scene{border:2px solid var(--blue);border-radius:16px;padding:20px 24px;color:var(--ink)}
+#learn .scene p{margin:0}
+#learn .scene .goal{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+#learn .scene .case{font-size:20px;line-height:1.5}
+#learn .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#learn .choices button{padding:14px;text-align:center}
+#learn .choices span{display:block;font-weight:400;font-size:16px}
+#learn .choices button:disabled{cursor:default;color:var(--muted)}
+#learn .choices button.picked{border:2px solid var(--plum);background:#f6f3fb;color:var(--ink)}
+#learn .fb{border-radius:12px;padding:14px 18px;margin-top:14px;background:#eef7f7}
+#learn .fb.no{background:#fbefed}
+#learn .fb b{color:var(--ink)}
+#learn .fb p{margin:0}
+#learn .example{border-left:4px solid var(--gold);padding:4px 0 4px 16px;margin:16px 0}
+#learn .example p{margin:0}
+#learn .win{text-align:center;padding:12px 0}
+#learn .win .seal{width:76px;height:76px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 0 0 8px #e3f1f1}
+#learn .win .seal svg{width:38px;height:38px}
+#learn .note2{border-left:4px solid var(--plum);background:#f6f4fa;padding:14px 18px;margin:22px 0;border-radius:0 10px 10px 0}
+#learn .note2 p{margin:0}
+#learn .bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#learn .bars li{border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:10px;padding:14px 16px;margin:0}
+#learn .bars h4{margin:0}
+#learn .bars p{margin:6px 0 0}
+#learn .bars .say{font-style:italic}
+#learn .bars span{font-weight:700;color:var(--teal)}
+#learn .bars li{display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+#learn .bars li:hover,#learn .bars li:focus-within{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,28,56,.12);border-color:var(--plum)}
+#learn .bars li.read{background:#eef7f6;border-color:var(--teal)}
+#learn .bars .readit{display:flex;align-items:center;gap:10px;margin:auto 0 0;padding:12px 0 0;font-size:16px;font-weight:700;color:var(--navy);cursor:pointer}
+#learn .bars .readit input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--teal);cursor:pointer}
+@media (prefers-reduced-motion:reduce){#learn .bars li{transition:none}
+#learn .bars li:hover,#learn .bars li:focus-within{transform:none}}
+#learn .rule .was2{background:#f5f6fa;border-color:#d5dae8}
+#learn .lenses+.rule{margin-top:22px}
+#learn .sheet2{list-style:none;margin:0 0 20px;padding:14px;background:#f5f6fa;border:1px solid var(--line);border-radius:14px}
+#learn .sheet2 li{margin:0 0 8px}
+#learn .sheet2 li:last-child{margin:0}
+#learn .sheet2>li>button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid #c6cde0;border-radius:10px;padding:12px 16px;cursor:pointer}
+#learn .sheet2>li>button:hover,#learn .sheet2>li>button[aria-expanded=true]{border-color:var(--plum)}
+#learn .sheet2 button.fixed{background:#eef7f6;border-color:var(--teal)}
+#learn .sheet2 button svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--teal)}
+#learn .sheet2 small{display:block;font-size:16px;font-weight:700;color:var(--plum)}
+#learn .sheet2 .fixed small{color:var(--teal)}
+#learn .probe{background:#fff;border:1px solid var(--plum);border-radius:10px;padding:14px 18px;margin:6px 0 0}
+#learn .probe p{margin:0 0 10px}
+#learn .probe p:last-child{margin:0}
+#learn .probe .say{font-style:italic;color:var(--ink)}
+#learn .picks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+#learn .picks button{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid #8b93b3;border-radius:10px;padding:8px 16px;cursor:pointer}
+#learn .picks button:hover{border-color:var(--plum)}
+#learn .picks button[aria-disabled=true]{opacity:1;color:var(--muted);border-style:dashed;text-decoration:line-through}
+#learn .why.no{color:#7a3b00}
+#learn .why.yes{color:var(--ink)}
+#learn .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#learn .tabs button{display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;line-height:1.3;color:var(--navy);background:#fff;border:2px solid #c6cde0;border-radius:10px;padding:12px 10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#learn .tabs button:hover{border-color:var(--plum);box-shadow:0 6px 14px rgba(20,28,56,.1)}
+#learn .tabs button[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+#learn .tabs span{display:none}
+#learn .tabs .seen span{display:inline-flex}
+#learn .tabs svg{width:17px;height:17px}
+#learn .tabp{border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:12px;padding:18px 20px;margin-top:10px}
+#learn .tabp[hidden]{display:none}
+#learn .tabp p{margin:6px 0 0}
+#learn .tabp .lab{font-weight:700;color:var(--teal);margin-top:14px}
+#learn .tabp ul{margin:6px 0 0;padding-left:20px}
+#learn .tabp .persline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#learn .pers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#learn .pers li{margin:0;border-radius:12px;padding:16px;background:#f6f3fb;font-size:16px;line-height:1.5}
+#learn .pers li:nth-child(2),#learn .pers li:nth-child(3){background:#eef7f7}
+#learn .pers p{margin:4px 0 0}
+#learn .picks button.on,#learn .moves button.on{border-color:var(--teal);background:#eef7f6}
+#learn .moves{display:grid;gap:10px}
+#learn .moves button{font:inherit;font-weight:600;line-height:1.5;text-align:left;color:var(--ink);background:#fff;border:2px solid #8b93b3;border-radius:10px;padding:12px 16px;cursor:pointer}
+#learn .moves button:hover{border-color:var(--plum)}
+#learn .moves button[aria-disabled=true]{color:var(--muted);border-style:dashed;text-decoration:line-through}
+@media(max-width:640px){#learn .tabs,#learn .pers{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#learn .tabs button{transition:none}}
+#learn .method{list-style:none;margin:0;padding:0;counter-reset:mt;display:grid;gap:10px}
+#learn .method li{counter-increment:mt;position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 62px;margin:0}
+#learn .method li::before{content:counter(mt);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;display:grid;place-items:center}
+#learn .method h4{margin:0 0 2px}
+#learn .method p{margin:0}
+#learn .scene .goal2{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:16px}
+#learn .scene .lab2{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);margin-bottom:4px}
+#learn .btn2{display:inline-block;text-align:center;text-decoration:none;font:inherit;font-weight:700;border-radius:10px;padding:12px 20px;box-sizing:border-box}
+#learn a.go.btn2{display:block;margin-top:12px;color:#fff;background:var(--teal);border:2px solid var(--teal)}
+#learn a.btn2.sec{color:var(--navy);background:#fff;border:2px solid #8b93b3}
+#learn a.btn2:hover{border-color:var(--plum)}
+#learn #asg{width:100%}
+#learn .lead2{font-size:18px;line-height:1.7;color:var(--ink)}
+#learn .ref2{color:var(--muted);font-size:16px}
+#learn .task2{border:1px solid var(--line);border-top:5px solid var(--plum);border-radius:16px;padding:20px 22px;margin:14px 0 6px;box-shadow:0 10px 26px rgba(27,36,80,.06)}
+#learn .task2 h4{margin:0 0 6px}
+#learn .task2 p{margin:0 0 10px}
+#learn .task2 p:last-child{margin:0}
+#learn .kick2{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#49306e;background:#f3effa;border:1px solid #ddd2ee;border-radius:999px;padding:3px 13px}
+#learn a.btn2.pri{color:#fff;background:var(--teal);border:2px solid var(--teal)}
+#learn a.btn2.pri:hover{background:#00505d}
+#learn .keep{list-style:none;margin:0;padding:0}
+#learn .keep li{position:relative;padding:0 0 10px 30px;margin:0}
+#learn .keep li::before{content:"";position:absolute;left:4px;top:7px;width:14px;height:8px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+#learn .note3{border-left:4px solid var(--gold);background:#fbf6ec;padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0 6px}
+#learn .fin{margin-top:18px;border:2px solid var(--teal);border-radius:14px;padding:16px 20px;background:#eef7f6}
+#learn .fin p{margin:0 0 10px}
+#learn .vid-h{max-width:620px;margin:0 auto 8px}
+#learn .media-wrap{max-width:620px;margin:0 auto 18px}
+#learn .media-split{display:grid;gap:12px}
+#learn .consider{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;counter-reset:tk}
+#learn .consider .watch{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;background:var(--plum);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#learn .consider .watch svg{width:18px;height:18px;flex:none}
+#learn .consider .ticks{list-style:none;margin:0;padding:2px 14px}
+#learn .consider .ticks li{position:relative;margin:0;padding:8px 0 8px 29px;border-top:1px solid #eee9f6;font-size:16px;line-height:1.5}
+#learn .consider .ticks li:first-child{border-top:0}
+#learn .consider .ticks li::before{content:counter(tk);counter-increment:tk;position:absolute;left:0;top:10px;width:20px;height:20px;border-radius:50%;background:#f3effa;color:var(--plum);font-size:12.5px;font-weight:700;line-height:20px;text-align:center}
+#learn .consider .yt-fall{margin:0;padding:10px 14px;background:#faf9fd;border-top:1px solid #eee9f6;color:var(--muted);font-size:16px;line-height:1.5}
+#learn .learnbox{background:#f3effa;border:1px solid #ddd2ee;border-radius:10px;padding:16px 20px;margin:0 0 22px}
+#learn .learnbox p{margin:0 0 6px;color:var(--ink)}
+#learn .learnbox ul{margin:0;padding-left:20px}
+#learn .piece{text-align:left;border:2px solid var(--teal);border-radius:14px;padding:16px 20px;margin:20px auto;max-width:520px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+#learn .piece b{display:block;color:var(--teal)}
+#learn .win .row{justify-content:center}
+#learn aside{background:#fff;border:1px solid var(--line);border-top:5px solid var(--plum);border-radius:16px;padding:22px;box-shadow:0 14px 36px rgba(27,36,80,.07)}
+#learn aside h2{font:400 22px/1.3 var(--serif);color:#00304F}
+#learn aside .s{font-size:16px;color:var(--muted);line-height:1.5;margin:4px 0 12px}
+#learn aside ol{list-style:none;padding:0;margin:0 0 20px}
+#learn aside li{display:flex;gap:10px;border:1.5px dashed #b4b9d3;border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:16px;line-height:1.4;color:var(--muted)}
+#learn aside li>svg{width:17px;height:17px;margin-top:3px}
+#learn aside li b{display:block;color:var(--ink)}
+#learn aside li.got{border:1.5px solid var(--teal);background:#eef7f7;color:var(--body)}
+#learn aside li.got>svg{color:var(--teal)}
+#learn aside li div{min-width:0}
+#learn aside li span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#learn aside h3{margin-bottom:6px}
+#learn #pdf{width:100%}
+#learn #pdf[aria-disabled="true"]{background:#e4e7ef;color:#454e63;border-color:#e4e7ef;cursor:not-allowed}
+#learn .tools{border-top:1px solid var(--line);margin-top:16px;padding-top:8px;display:flex;flex-direction:column;align-items:flex-start}
+#learn .tools button{font-size:16px;text-align:left}
+#learn footer.help{padding:30px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:16px}
+#learn footer.help h2{font:400 22px/1.3 var(--serif);color:#00304F}
+#learn footer.help .sec-h{margin-bottom:12px}
+#learn footer.help .two{display:flex;flex-wrap:wrap;gap:12px 48px}
+#learn footer.help p{margin:0 0 6px}
+@media(max-width:900px){#learn main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#learn .w{padding:0 16px}
+#learn .panel{padding:22px 18px}
+#learn .lenses,#learn .rule,#learn .choices{grid-template-columns:1fr}
+#learn .map li{grid-template-columns:40px minmax(0,1fr);gap:12px}
+#learn .node{width:40px;height:40px}
+#learn .map li::after{display:none}
+#learn .map .act{grid-column:2;justify-self:start}
+#learn th,#learn td{padding:8px 6px}
+#learn .scene{padding:16px}
+#learn .scene .case{font-size:18px}}
+#learn .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none !important}
+#sheet,.print-only{display:none}
+.resume{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;max-width:1064px;margin:24px auto 0;padding:16px 22px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;box-shadow:0 8px 24px rgba(20,28,56,.07)}
+.resume p{margin:0;color:var(--ink);font-weight:600}.resume button{font:inherit;font-size:16px;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:4px}
+.resume :focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+@media (max-width:1120px){.resume{margin-left:16px;margin-right:16px}}
+#home h1:focus,#learn h1:focus{outline:none}
+@media print{
+ body{background:#fff !important;color:#000}
+ .view .dark,.view .dark h1,.view .dark h2,.view .dark p,.view .dark div,.view .dark li,.view .dark b,.view .dark span{background:#fff !important;color:#000 !important}
+ .view li,.view .step,.view .compare>*,.view .note,.view .card,.view .loop,.view .simple li,.view .cta{break-inside:avoid}
+ .view h2,.view h3,.view h4,.view .kicker,.view .sec-h{break-after:avoid}
+ .view .head{break-inside:avoid;break-after:avoid}
+ .view nav,.view .btn,.view header .back,.view .yt-fall,.view .bar,.view aside,.view .row,.view .video,.resume{display:none !important}
+ .view .print-only{display:block}
+ #learn main{display:block}#learn .panel{box-shadow:none;border:0;padding:0}
+ .view a[href^="http"]::after,.view a[href^="mailto"]::after{content:" (" attr(href) ")";font-weight:400}
+ body.print-card .view{display:none !important}
+ body.print-card #sheet{display:flex;flex-direction:column;min-height:9.2in;color:#1a2131;padding:0 8mm}
+ #sheet footer{margin-top:auto;padding-top:10px;border-top:1px solid #8a94ad;font-size:12px;color:#4a5368;break-inside:avoid}
+ #sheet h1{color:#1b2450;border-bottom:4px solid #513b75;padding-bottom:8px;font-size:26px}
+ #sheet h2{font:700 16px/1.4 "IBM Plex Sans",sans-serif;color:#513b75;margin:18px 0 4px;break-after:avoid}
+ #sheet p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+ @page{margin:16mm}
+}
+
+.resume .btn{display:inline-flex;background:#006271;color:#fff;border-radius:10px;padding:10px 20px;font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="view" id="home">
+<main>
+<header class="dark hero"><div class="w">
+<div><p class="kick">CEPI Academy training &middot; Universal Design for Learning</p>
+<h1>Designing for Every Learner</h1>
+<p class="lede">Small design choices can decide whether a student gets started or gets stuck. Learn to spot those moments, then improve something you already teach.</p>
+<p class="walk"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span><b>You&rsquo;ll learn practical UDL strategies</b> and walk away with one real improvement to your own course, ready to use.</span></p>
+<a class="btn gold" href="#learn">Start the training <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+<ul class="facts"><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 50 min</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>4 parts</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Completion badge</li></ul></div>
+</div></header>
+<nav aria-label="On this page"><div class="w"><span class="onpage-h" aria-hidden="true">On this page</span><a href="#why">Why UDL matters</a><a href="#exp">What you’ll learn</a><a href="#badge">Your badge</a><a href="#begin">Before you begin</a></div></nav>
+<div class="resume" id="resume" hidden><p>You were last in your learning path.</p><a class="btn" href="#learn">Pick up where you left off</a><button type="button" id="resume-x">Start from the beginning</button></div>
+
+
+<section class="s" aria-labelledby="why"><div class="w">
+<div class="head"><span class="kicker k-blue">Start here</span><div class="sec-h"><h2 id="why">Why UDL matters</h2></div><p>Your students bring different strengths, responsibilities, goals, and ways of learning. That is normal, and you can plan for it. <b>Universal Design for Learning (UDL)</b> helps you design for those differences from the start.</p></div>
+<div class="compare">
+<div class="side "><h3>Without UDL</h3><p class="prompt">&ldquo;Write a reflection by Sunday.&rdquo;</p><ul><li><span class="q" aria-hidden="true">?</span>What should I include?</li><li><span class="q" aria-hidden="true">?</span>How long should it be?</li><li><span class="q" aria-hidden="true">?</span>Why does this matter?</li></ul></div>
+<span class="arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+<div class="side with"><h3>With one UDL move</h3><p class="prompt">&ldquo;By Sunday, share one idea you learned, one connection to your work, and one question you still have.&rdquo;</p><ul><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>I know what to include</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>I can see how much is enough</li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>I can connect it to my work</li></ul></div>
+</div>
+<p class="note"><b>UDL does not lower expectations.</b> The thinking stays just as demanding. What changes is that students can find their way to it. It also puts SFBU&rsquo;s PERS framework into practice:</p>
+<ul class="pers">
+<li><h3>Personalized</h3><p>Clearer, more flexible ways to access, practice, and show learning.</p></li>
+<li><h3>Experiential</h3><p>Learning connects to real-world tasks, examples, and applied work.</p></li>
+<li><h3>Relational</h3><p>Courses feel clear, supportive, and human.</p></li>
+<li><h3>Student-Centered</h3><p>More than one appropriate way to engage and demonstrate learning.</p></li></ul>
+</div></section>
+
+<section class="s alt" aria-labelledby="exp"><div class="w">
+<div class="head"><span class="kicker k-teal">Your learning</span><div class="sec-h"><h2 id="exp">What you&rsquo;ll learn and create</h2></div><p>You&rsquo;ll work with <b>one real course item</b> of your own. Each part teaches you something new about UDL, lets you practice it, and helps you apply it. By the end, you&rsquo;ll have the knowledge and a stronger design that is ready for your students.</p></div>
+<ol class="loop"><li><span class="i"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><div><h3>Learn it</h3><p>Short videos, examples, and explanations build your UDL knowledge.</p></div></li><li><span class="i"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Practice it</h3><p>Make real teaching decisions, get feedback, and retry as often as you like.</p></div></li><li><span class="i"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></span><div><h3>Apply it</h3><p>Use what you learned on your own course item.</p></div></li></ol>
+<h3 class="sub">The four parts</h3>
+<ol class="path"><li><span class="dot" aria-hidden="true">&#9733;</span><div class="step"><div><h4>Starting point<span>About 5 min</span></h4><p>You’ll pick one real item from your course to improve.</p></div><p class="get"><small>You create</small>Course moment</p></div></li><li><span class="dot" aria-hidden="true">1</span><div class="step"><div><h4>Part 1: What UDL is and is not<span>About 10 min</span></h4><p>You’ll learn what UDL is, what it is not, and how to tell a barrier from a healthy challenge.</p></div><p class="get"><small>You create</small>Learning goal</p></div></li><li><span class="dot" aria-hidden="true">2</span><div class="step"><div><h4>Part 2: Learner variability and barriers<span>About 12 min</span></h4><p>You’ll learn why students learn differently, and how to spot the barriers in your own materials.</p></div><p class="get"><small>You create</small>Barrier</p></div></li><li><span class="dot" aria-hidden="true">3</span><div class="step"><div><h4>Part 3: The three UDL principles<span>About 12 min</span></h4><p>You’ll learn to use Engagement, Representation, and Action &amp; Expression, and connect them to PERS.</p></div><p class="get"><small>You create</small>Why it helps</p></div></li><li><span class="dot" aria-hidden="true">4</span><div class="step"><div><h4>Part 4: Choose the UDL move<span>About 11 min</span></h4><p>You’ll learn to choose the strongest revision in real teaching scenarios, then apply it to your course.</p></div><p class="get"><small>You create</small>Before and after, My check</p></div></li></ol>
+</div></section>
+
+<section class="s" aria-labelledby="badge"><div class="w">
+<div class="head"><span class="kicker k-plum">Your achievement</span><div class="sec-h"><h2 id="badge">How to earn your badge</h2></div><p>Your finished Action Card is your final assignment. Complete it and submit it to earn your badge.</p></div>
+<ol class="ready three">
+<li class="card"><span class="i" aria-hidden="true">1</span><h3>Complete all four parts</h3><p>Your card download unlocks once all six card sections are complete.</p></li>
+<li class="card"><span class="i" aria-hidden="true">2</span><h3>Download your card</h3><p>Save it as a PDF. It carries your name, plus the date and time you downloaded it.</p></li>
+<li class="card"><span class="i" aria-hidden="true">3</span><h3>Upload it to Canvas</h3><p>Submit your finished card. Once you receive your grade and feedback from the facilitator, your badge follows within 2 weeks.</p></li></ol>
+<div class="note"><h3>Optional: share and learn with colleagues</h3><p>After you submit, post your before and after on the reflection board, and browse what others are changing. You may find an idea to try in your own course. It is optional, and we would love to see you there.</p><p><a class="btn out" href="https://bayley-boards.vercel.app/b/wi8o8h4ihg54" target="_blank" rel="noopener">Go to the reflection board<span class="sr"> (opens in a new tab)</span></a></p></div>
+<div class="note"><h3>Optional: tell us how it went</h3><p>After you finish, a short, anonymous survey helps us improve the training for your colleagues. It takes about 3 minutes.</p><p><a class="btn out" href="https://docs.google.com/forms/d/1wGsP3pR_0EIW10dEruZwRO-FE9gNAn6DR7tDD1tyRPE/viewform" target="_blank" rel="noopener">Share your feedback<span class="sr"> (opens in a new tab)</span></a></p></div>
+</div></section>
+
+<section class="s alt" aria-labelledby="begin"><div class="w">
+<div class="head"><span class="kicker k-amber">Get ready</span><div class="sec-h"><h2 id="begin">Before you begin</h2></div></div>
+<ul class="simple">
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><p><b>Bring one course item,</b> such as a discussion, assignment, or reflection, ready to copy and paste.</p></li>
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Set aside about 50 minutes.</b> You can pause and return on the same device and browser, though browser storage may not last.</p></li>
+<li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Your privacy matters.</b> Your name and answers are not sent to us. Only the card you submit is stored in Canvas.</p></li>
+</ul>
+<details class="out"><summary>What you&rsquo;ll be able to do by the end</summary><ul>
+<li>Explain Universal Design for Learning in plain language.</li>
+<li>Describe how learner variability and common barriers affect students.</li>
+<li>Recognize the three principles: Engagement, Representation, and Action &amp; Expression.</li>
+<li>Connect UDL to PERS and to clear purpose, task, and criteria.</li>
+<li>Choose a stronger UDL-informed revision for a teaching situation.</li>
+<li>Create one course-ready teaching move.</li></ul></details>
+</div></section>
+
+<section class="dark cta" aria-labelledby="next-h"><div class="w"><div><h2 id="next-h">Ready for your starting point?</h2><p>About 5 minutes. Add your name and choose the course item you want to improve.</p></div><a class="btn gold" href="#learn">Start the training <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div></section>
+</main>
+<footer><div class="w"><div class="sec-h"><h2>Questions about this training?</h2></div><p>Reach out any time, whether it&rsquo;s about the content, a tool, or your own course.</p>
+<div class="two"><p><a href="mailto:maria.zapiain@sfbu.edu"><b>Maria Zapiain</b></a>, Senior Instructional Designer</p><p><a href="mailto:andrew.rothman@sfbu.edu"><b>Andrew Rothman</b></a>, Instructional Designer</p></div></div></footer>
+</div>
+<div class="view" id="learn" hidden>
+<header class="dark"><div class="w"><a class="back" href="#home">&larr; Training home</a><h1>Designing for Every Learner</h1>
+<div class="hud"><span id="h-lv" aria-live="polite"></span><div class="bar" aria-hidden="true"><i id="h-bar"></i></div><span id="h-pc"></span></div></div></header>
+<main class="w">
+<div class="panel" id="stage"></div>
+<aside aria-labelledby="card-h"><div class="sec-h"><h2 id="card-h">Your Action Card</h2></div><p class="s" id="owner"></p><ol id="card"></ol>
+<h3 id="claim-h"></h3><p class="s" id="claim-msg" aria-live="polite"></p>
+<div id="nm-wrap" hidden><label for="nm">Name on your card</label><input type="text" id="nm" autocomplete="name"><p class="err" id="nm-err" role="alert"></p></div>
+<button type="button" class="go" id="pdf" aria-describedby="claim-msg" aria-disabled="true">Download my card (PDF)</button><p class="s" id="pdf-tip" hidden>In the window that opens, choose <b>Save as PDF</b> as the destination.</p><a class="go btn2" id="asg" href="https://sfbu.instructure.com/courses/2578/assignments/53554" target="_top" rel="noopener" hidden>Next: go to the assignment</a><p class="s" id="asg-tip" hidden>After you save your PDF, open the assignment and attach it.</p>
+<div class="tools"><button type="button" class="link" id="reset">Start over</button><button type="button" class="link" id="demo">Review only: preview a finished card</button></div></aside>
+</main>
+<footer class="help"><div class="w"><div class="sec-h"><h2>Questions about this training?</h2></div><div class="two"><p><a href="mailto:maria.zapiain@sfbu.edu"><b>Maria Zapiain</b></a>, Senior Instructional Designer</p><p><a href="mailto:andrew.rothman@sfbu.edu"><b>Andrew Rothman</b></a>, Instructional Designer</p></div></div></footer>
+</div>
+<article id="sheet"></article>
+<script>
+(function(){
+var KEY='cepi.udl.quest',LOCK='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',CHECK='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+var PIECES=[['course','Course moment','Starting point'],['goal','Learning goal','Part 1'],['barrier','Barrier','Part 2'],['why','Why it helps','Part 3'],['move','Before and after','Part 4'],['check','My check','Part 4']];
+var LEVELS=[['Starting point','You’ll pick one real item from your course to improve.','Course moment',5],
+['Part 1: What UDL is and is not','You’ll learn what UDL is, what it is not, and how to tell a barrier from a healthy challenge.','Learning goal',10],
+['Part 2: Learner variability and barriers','You’ll learn why students learn differently, and how to spot the barriers in your own materials.','Barrier',12],
+['Part 3: The three UDL principles','You’ll learn to use Engagement, Representation, and Action &amp; Expression, and connect them to PERS.','Why it helps',12],
+['Part 4: Choose the UDL move','You’ll learn to choose the strongest revision in real teaching scenarios, then apply it to your course.','Before and after, My check',11]];
+var S={done:0,card:{},draft:{}},demo=false;
+try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.card){S=x;S.draft=S.draft||{};}}catch(e){}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var $=function(i){return document.getElementById(i);},stage=$('stage');
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function on(id,fn){$(id).addEventListener('click',fn);}
+var last=0;
+/* Size the Canvas frame to the content. Measure the bottom-most visible element (margins included)
+   and add breathing room, so the page is never a few pixels taller than its frame. Any growth is sent
+   at once; only small shrinks are ignored, to avoid jitter. */
+var sizeT=null;
+function measure(){var max=0,k=document.body.children;for(var i=0;i<k.length;i++){var el=k[i];if(el.offsetParent===null&&getComputedStyle(el).position!=='fixed')continue;var r=el.getBoundingClientRect();if(!r.height)continue;var mb=parseFloat(getComputedStyle(el).marginBottom)||0;var bt=r.bottom+mb+window.scrollY;if(bt>max)max=bt;}return Math.ceil(max+28);}
+function send(){var h=measure();if(!(h>200&&h<40000))return;if(h<=last&&last-h<40)return;last=h;try{parent.postMessage({subject:'lti.frameResize',height:h},'*');parent.postMessage({source:'cepi-academy',type:'resize',height:h},'*');}catch(e){}}
+function size(){if(window.parent===window)return;clearTimeout(sizeT);sizeT=setTimeout(send,60);}
+if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);
+addEventListener('load',size);addEventListener('resize',size);addEventListener('hashchange',size);document.addEventListener('toggle',size,true);
+function count(){return PIECES.filter(function(p){return S.card[p[0]];}).length;}
+function hud(){
+ var n=count(),all=n===6;
+ $('h-lv').textContent='Parts completed: '+Math.max(0,S.done-1)+' of 4';
+ $('h-pc').textContent='Card sections: '+n+' of 6';$('h-bar').style.width=(n/6*100)+'%';
+ $('claim-h').textContent=all?'You did it':'Download your card';
+ $('claim-msg').textContent=all?'Step 1: download your card. Step 2: open the assignment and upload the PDF.':'Unlocks when all six sections are complete. You have '+n+' of 6.';
+ $('nm-wrap').hidden=$('pdf-tip').hidden=$('asg').hidden=$('asg-tip').hidden=!all;$('pdf').setAttribute('aria-disabled',String(!all));
+ $('owner').textContent=S.name?'Name: '+S.name:'Completed one section at a time.';
+ if(document.activeElement!==$('nm'))$('nm').value=S.name||'';
+ $('card').innerHTML=PIECES.map(function(p){var v=S.card[p[0]];return '<li class="'+(v?'got':'')+'">'+(v?CHECK:LOCK)+'<div><b>'+p[1]+'</b><span>'+(v?esc(v):'<span class="sr">Locked. </span>From '+p[2])+'</span></div></li>';}).join('');
+}
+function view(html,focus){stage.innerHTML=html;hud();if(focus!==false){var h=stage.querySelector('h2');h.tabIndex=-1;h.focus();}size();}
+function head(eye,title){return '<span class="kicker k-plum">'+eye+'</span><div class="sec-h"><h2>'+title+'</h2></div>';}
+function map(focus){
+ view(head('Your progress','Your learning path')+'<p>Complete each step to unlock the next. Retry as often as you like.</p><ol class="map">'+LEVELS.map(function(l,i){
+  var st=i<S.done?'done':(i===S.done?'open':'locked');
+  var act=st==='open'?'<button type="button" class="go" data-l="'+i+'">'+'Begin'+'<span class="sr"> '+l[0]+'</span></button>'
+   :st==='done'?(i<5?'<button type="button" data-l="'+i+'">Revisit<span class="sr"> '+l[0]+'</span></button>':'<span class="state">Complete</span>')
+   :'<span class="state">'+LOCK+'Locked</span>';
+  return '<li class="'+st+'"><span class="node" aria-hidden="true">'+(st==='done'?CHECK:(i||'★'))+'</span><div><h3>'+l[0]+'</h3><p>'+l[1]+'</p><p class="get">About '+l[3]+' min &middot; Completes: '+l[2]+'</p></div><div class="act">'+act+'</div></li>';}).join('')+'</ol>',focus);
+ [].forEach.call(stage.querySelectorAll('[data-l]'),function(b){b.onclick=function(){var l=+b.dataset.l;if(l===0)start();else if(l===1)learn();else if(l===2)learn2();else if(l===3)learn3();else learn4();};});
+ finLink();
+}
+function finLink(){if(S.done>=5){stage.insertAdjacentHTML('beforeend','<div class="fin"><p><b>All four parts are complete.</b> Download your Action Card, then submit it in the assignment.</p><div class="row"><button type="button" class="go" id="fin2">Download my Action Card</button><a class="btn2 sec" href="'+ASG+'" target="_top" rel="noopener">Go to the assignment</a></div></div>');on('fin2',function(){var h=$('claim-h');h.tabIndex=-1;h.scrollIntoView({block:'start'});h.focus();});size();}}
+function complete(key,value,next){S.card[key]=value;S.done=Math.max(S.done,next);save();}
+function won(title,key,name,msg){
+ view('<div class="win"><div class="seal">'+CHECK+'</div><h2>'+title+(S.name?', '+esc(S.name):'')+'</h2><p>'+msg+'</p><div class="piece"><b>Added to your card: '+name+'</b>'+esc(S.card[key])+'</div><div class="row"><button type="button" class="go" id="back">Return to your learning path</button></div></div>');
+ on('back',function(){map();});
+}
+function keep(ids){ids.forEach(function(i){var e=$(i);if(S.draft[i]!=null)e.value=S.draft[i];e.addEventListener('input',function(){S.draft[i]=e.value;if(i==='f0'){S.name=e.value.trim();hud();}save();});});}
+
+/* ---------- starting point ---------- */
+var TYPES=['Discussion','Assignment','Reflection','Something else'];
+function start(){
+ view(head('Starting point &middot; About 5 min','Choose the item you want to improve')+
+ '<p>Everything you learn will apply to this one item. The best choice is one that students often ask about, misread, or hand in thin.</p>'+
+ '<label for="f0">Your name</label><p class="hint" id="h0">It appears on your Action Card.</p><input type="text" id="f0" autocomplete="name" aria-describedby="h0">'+
+ '<label for="f1">Course</label><p class="hint" id="h1x">For example: BUS450 Professional and Technical Writing</p><input type="text" id="f1" aria-describedby="h1x">'+
+ '<fieldset><legend>What kind of item is it?</legend><div class="chips">'+TYPES.map(function(t){return '<label><input type="radio" name="type" value="'+t+'"'+(S.draft.type===t?' checked':'')+'>'+t+'</label>';}).join('')+'</div></fieldset>'+
+ '<label for="f2">The instructions, as students see them now</label><p class="hint" id="h2x">Paste them as they are. You will improve them later.</p><textarea id="f2" rows="5" aria-describedby="h2x"></textarea>'+
+ '<div class="privacy"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Your privacy.</b> Your name and answers are not sent to us. They stay in this browser, and only the card you submit is stored in Canvas. On a shared computer, select Start over when you leave.</div></div>'+
+ '<p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="go" id="claim">Add to my card</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ if(S.name&&S.draft.f0==null)S.draft.f0=S.name;
+ keep(['f0','f1','f2']);
+ [].forEach.call(stage.querySelectorAll('[name=type]'),function(r){r.onchange=function(){S.draft.type=r.value;save();};});
+ on('back',function(){map();});
+ on('claim',function(){
+  var f=[['f0','your name'],['f1','the course'],['f2','the instructions']],miss=[],first=null;
+  f.forEach(function(p){var e=$(p[0]),bad=!e.value.trim();e.setAttribute('aria-invalid',String(bad));if(bad){miss.push(p[1]);first=first||e;}});
+  var t=stage.querySelector('[name=type]:checked');if(!t){miss.splice(Math.min(miss.length,2),0,'the kind of item');first=first||stage.querySelector('[name=type]');}
+  if(miss.length){$('err').textContent='Still needed: '+miss.join(', ')+'.';first.focus();return;}
+  S.name=$('f0').value.trim();
+  complete('course',$('f1').value.trim()+' · '+t.value+': '+$('f2').value.trim(),1);
+  won('You’re on your way','course','Course moment','Part 1 is now unlocked.');
+ });
+}
+
+/* ---------- level 1 ---------- */
+var EYE='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/></svg>';
+function media(id,title,qs){
+ return '<div class="media-wrap"><div class="media-split"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?cc_load_policy=1&cc_lang_pref=en&rel=0&modestbranding=1" title="'+title+'" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+
+ '<div class="consider"><p class="watch">'+EYE+'As you watch, consider</p><ul class="ticks">'+qs.map(function(q){return '<li>'+q+'</li>';}).join('')+'</ul><p class="yt-fall">Video not showing? <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch it on YouTube<span class="sr"> (new tab)</span></a>.</p></div></div></div>';
+}
+function steps(i){return '<ol class="steps" aria-label="Part 1 steps">'+['Learn it','Practice it','Apply it'].map(function(t,j){return '<li class="'+(j<i?'was':'')+'"'+(i===j?' aria-current="step"':'')+'>'+(j+1)+'. '+t+'</li>';}).join('')+'</ol>';}
+function learn(){
+ view(steps(0)+head('Part 1: What UDL is and is not &middot; About 10 min','What is UDL?')+
+ '<div class="learnbox"><p><b>In this part, you’ll learn to:</b></p><ul><li>Explain UDL in plain language</li><li>Clear up common myths about it</li><li>Tell a barrier from a healthy challenge</li></ul></div>'+
+ '<p><b>Universal Design for Learning</b> is a way of planning goals, assessments, methods, and materials with learner differences in mind from the start. In short, it helps more students connect with the content, understand it, and show what they know.</p>'+
+ '<h3>Watch and consider</h3><h4 class="vid-h">UDL at a Glance, from CAST</h4>'+media('U1B6yQXsr0c','Video from CAST: UDL at a Glance',['How can course design help more students succeed from the beginning?','Which examples sound like the students you teach?','What is one idea that connects to your teaching?'])+
+ '<p class="print-only">Video: UDL at a Glance, from CAST. https://www.youtube.com/watch?v=U1B6yQXsr0c</p>'+
+ '<details><summary>Read instead of watching</summary><div><p>UDL is a proactive framework for designing learning so it works for the widest possible range of students. In a college setting, that means planning your goals, assessments, methods, and materials with learner variability in mind from the beginning, rather than waiting until students run into barriers.</p><p>The goal is not to lower expectations. It is to make learning more accessible, flexible, and meaningful so students can succeed in challenging work. In practice, that often looks like small moves: adding examples, clarifying expectations, offering appropriate choices, or giving students more than one reasonable way to show understanding.</p></div></details>'+
+ '<h3>Three questions UDL asks</h3><ul class="lenses"><li><h4>Engagement</h4><span>How will students connect?</span>Relevance, choice, belonging, and motivation.</li><li><h4>Representation</h4><span>How will students understand?</span>Information that is easier to access and make sense of.</li><li><h4>Action &amp; Expression</h4><span>How will students show it?</span>Appropriate ways to practice, communicate, and demonstrate learning.</li></ul>'+
+ '<h3>Clear up the common myths</h3><table><thead><tr><th scope="col">UDL does</th><th scope="col">UDL does not</th></tr></thead><tbody>'+
+ '<tr><td>Design for learner differences from the start</td><td>Lower academic expectations</td></tr><tr><td>Remove unnecessary barriers</td><td>Make everything optional</td></tr><tr><td>Offer flexible paths</td><td>Require a different course for every student</td></tr><tr><td>Support students before they struggle</td><td>Apply only with an accommodation letter</td></tr><tr><td>Guide your teaching design</td><td>Work as a technical accessibility checklist</td></tr></tbody></table>'+
+ '<h3 id="quick">A quick test you can use</h3><p>Start with the learning goal, then ask: <i>is this part of what students are meant to learn?</i></p><div class="rule"><div><h4>No: it’s a barrier</h4><p>It gets in the way without teaching anything. Remove or reduce it.</p></div><div><h4>Yes: it’s a challenge</h4><p>It is the learning itself. Keep it, and support it.</p></div></div>'+
+ '<div class="row"><button type="button" class="go" id="next">Practice this</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ on('next',function(){challenge();});on('back',function(){map();});
+}
+function challenge(){
+ var Q=[['Analyze a business case.','The case is only available as a blurry scanned page.','b','Reading a blurry scan is not the goal. Share a readable file.'],
+ ['Defend a design choice.','Students must justify why they chose one data structure.','c','The justification is the learning. Keep it.'],
+ ['Reflect on teamwork.','Only a formal five-page essay is accepted.','b','The essay form is not the goal. Offer another way to reflect.'],
+ ['Give an oral presentation.','Students must present aloud.','c','Speaking is the goal here, so it stays. Support it with an example and practice.'],
+ ['Apply accounting rules.','Due dates appear in three places and do not match.','b','Decoding dates is not accounting. Keep one clear date.'],
+ ['Interpret a data set.','Students must explain what the trend means.','c','Interpreting is the point. Keep it, and show what strong work looks like.']];
+ var i=0,res=[],PASS=5;
+ function score(){return res.filter(Boolean).length;}
+ function pips(){return '<ul class="pips" aria-hidden="true">'+Q.map(function(q,j){return '<li class="'+(j<res.length?(res[j]?'y':'n'):'')+'"></li>';}).join('')+'</ul>';}
+ function card(){
+  var q=Q[i];
+  view(steps(1)+head('Practice '+(i+1)+' of '+Q.length,'Barrier or challenge?')+'<p>Get '+PASS+' of '+Q.length+' to pass. Read the learning goal first, because it changes the answer.</p>'+
+  '<p class="stats"><span id="sc">Correct: '+score()+'</span></p><div id="pw">'+pips()+'</div><div class="scene" id="scene"><p class="goal"><b>Learning goal:</b> '+q[0]+'</p><p class="case">'+q[1]+'</p></div>'+
+  '<div class="choices" role="group" aria-label="Your decision" aria-describedby="scene"><button type="button" data-v="b">Barrier<span>Remove or reduce it</span></button><button type="button" data-v="c">Challenge<span>Keep it</span></button></div><div id="fb" aria-live="polite"></div>',i===0);
+  var bs=[].slice.call(stage.querySelectorAll('[data-v]'));if(i){bs[0].focus();}
+  bs.forEach(function(b){b.onclick=function(){
+   var ok=b.dataset.v===q[2];res.push(ok);bs.forEach(function(x){x.disabled=true;});b.classList.add('picked');
+   $('sc').textContent='Correct: '+score();$('pw').innerHTML=pips();
+   $('fb').innerHTML='<div class="fb'+(ok?'':' no')+'"><p><b>'+(ok?'Correct. ':'Not this time. It is a '+(q[2]==='b'?'barrier':'challenge')+'. ')+'</b>'+q[3]+'</p></div><div class="row"><button type="button" class="go" id="nx">'+(i===Q.length-1?'See my result':'Next question')+'</button></div>';
+   on('nx',function(){i++;i<Q.length?card():result();});$('nx').focus();size();
+  };});
+ }
+ function result(){
+  var pass=score()>=PASS;
+  view(steps(1)+head('Your result',pass?'You’ve got it':'Not quite yet')+'<p>You answered '+score()+' of '+Q.length+' correctly. '+(pass?'You can tell a barrier from a challenge. Now apply it to your own item.':'You need '+PASS+'. A quick review will help before your next try.')+'</p>'+pips()+'<div class="row">'+(pass?'<button type="button" class="go" id="nx">Apply it</button>':'<button type="button" class="go" id="rv">Go back and review before trying again</button><button type="button" id="nx">Try again now</button>')+'</div>');
+  on('nx',function(){pass?apply():challenge();});if(!pass)on('rv',function(){learn();var h=$('quick');h.tabIndex=-1;h.focus();h.scrollIntoView({block:'start'});});
+ }
+ card();
+}
+function apply(){
+ var CHECKS=['It says what students will learn or be able to do, not just what they submit.','It would still be true if the format changed.','It starts with an action verb, such as analyze, explain, or design.'];
+ view(steps(2)+head('Make it yours','Name your learning goal')+'<p>This is what you protect. No matter what you change later, students must still do this.</p>'+
+ '<div class="example"><p><b>Task:</b> “Write a 500-word reflection.”</p><p><b>Learning goal:</b> Connect a course idea to your own experience.</p></div>'+
+ '<details><summary>See your course item</summary><div><p id="mine" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(S.card.course)+'</p></div></details>'+
+ '<label for="g">Students will be able to…</label><textarea id="g" rows="3"></textarea>'+
+ '<fieldset class="checks"><legend>Quick self-check</legend>'+CHECKS.map(function(c){return '<label><input type="checkbox">'+c+'</label>';}).join('')+'</fieldset>'+
+ '<p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="go" id="claim">Add to my card</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ keep(['g']);
+ on('back',function(){map();});
+ on('claim',function(){
+  var v=$('g').value.trim(),boxes=[].slice.call(stage.querySelectorAll('.checks input')),un=boxes.filter(function(b){return !b.checked;});
+  $('g').setAttribute('aria-invalid',String(v.length<15));
+  if(v.length<15){$('err').textContent='Write a short, complete goal (at least 15 characters).';$('g').focus();return;}
+  if(un.length){$('err').textContent='Check your goal against all three points. Edit it if one is not true yet.';un[0].focus();return;}
+  complete('goal',v,2);won('Part 1 complete','goal','Learning goal','You learned what UDL is and wrote a clear learning goal. Part 2 is now unlocked.');
+ });
+}
+function soon(l){view(head('Coming next',LEVELS[l][0])+'<p>This part is the next one we are building. '+LEVELS[l][1]+'</p><div class="row"><button type="button" class="go" id="back">Back to your learning path</button></div>');on('back',function(){map();});}
+
+/* ---------- part 2 ---------- */
+var BARRIERS=[['Unclear purpose','Why are we doing this?','Say what it builds and where it will be useful.'],
+['Unclear task','What exactly do I hand in?','Spell out the steps, audience, and length.'],
+['Unclear criteria','What does a good one look like?','Share a checklist or rubric before students start.'],
+['No example','Can I see one?','Show a short model and point out what works in it.'],
+['Low relevance','What does this have to do with me?','Connect it to real work, or let students choose the context.'],
+['Limited participation','I had something to say, just not on the spot.','Offer more than one way to contribute.'],
+['Narrow learning','I understand it, but not in that one format.','Offer another suitable way to show the same goal.']];
+function steps2(i){return steps(i).replace('Part 1 steps','Part 2 steps');}
+function learn2(){
+ view(steps2(0)+head('Part 2: Learner variability and barriers &middot; About 12 min','Why students learn differently')+
+ '<div class="learnbox"><p><b>In this part, you’ll learn to:</b></p><ul><li>Describe learner variability</li><li>Spot seven common barriers in course materials</li><li>Use purpose, task, and criteria to reduce them</li></ul></div>'+
+ '<p>Students do not all learn, participate, organize ideas, or show understanding in the same way. Some think quietly before speaking, while others talk ideas through. Some connect new concepts quickly but need help organizing their thoughts. Others are most confident in writing, or in conversation, or through examples.</p>'+
+ '<p><b>That is learner variability.</b> Every course has it. It is something to design for, not something to fix.</p>'+
+ '<h3>Watch and consider</h3><h4 class="vid-h">Learner Variability, from UDL IRN</h4>'+media('x76ylvROOq0','Video from UDL IRN: Learner Variability',['What kinds of learner differences show up in the courses you teach?','What happens when a course is built for an \u201caverage\u201d student?','What is one small change that could help more students connect, understand, or show what they know?'])+
+ '<p class="print-only">Video: Learner Variability, from UDL IRN. https://www.youtube.com/watch?v=x76ylvROOq0</p>'+
+ '<details><summary>Read instead of watching</summary><div><p>Variability in how people learn is the rule, not the exception. Think about learning to bake a cake. One person reads a recipe, another watches a video. One starts from scratch, another uses a box mix. What each person does depends on experience, confidence, goals, and what is available.</p><p>Courses are often built for an imagined average student, with one textbook, mostly lecture, and one kind of test. That leaves many students behind.</p><p>Students vary in how they take in information, how quickly they work through new ideas, how they show what they know, and what keeps them engaged. A student who is strong in one area may need support in another. These differences are not deficits. UDL plans for them from the start by building flexibility into the course.</p></div></details>'+
+ '<div class="note2"><p><b>Variability is not “learning styles.”</b> A student’s needs shift with the task and the situation. Research has not found good evidence that matching teaching to a visual or auditory “style” improves learning. Build flexibility for everyone instead of sorting students into types.</p></div>'+
+ '<h3>What is a barrier?</h3><p>A barrier is <b>not a student weakness</b>. It is something in the learning environment that makes it harder to participate, understand, practice, or show learning. So the useful question is: <i>where might this design be creating an unnecessary barrier?</i></p>'+
+ '<h3>Seven common barriers</h3><p>Check each card as you read it, to keep track of where you are.</p><p class="stats" aria-live="polite"><span id="rc"></span></p><ul class="bars">'+BARRIERS.map(function(b,i){var on=(S.draft.read||[]).indexOf(i)>-1;return '<li'+(on?' class="read"':'')+'><h4>'+b[0]+'</h4><p class="say">Students may think: “'+b[1]+'”</p><p><span>Try this:</span> '+b[2]+'</p><label class="readit"><input type="checkbox" data-r="'+i+'"'+(on?' checked':'')+'>I’ve read this<span class="sr">: '+b[0]+'</span></label></li>';}).join('')+'</ul>'+
+ '<h3>A quick TILT connection</h3><p>TILT (Transparency in Learning and Teaching) makes an assignment clearer by answering three questions. Many barriers come from hidden expectations, so this is one of the fastest UDL moves you can make. Studies of transparent assignments report gains for students, with the largest for first-generation and underrepresented students.</p>'+
+ '<ul class="lenses"><li><h4>Purpose</h4><span>Why am I doing this?</span>The skills and knowledge it builds.</li><li><h4>Task</h4><span>What do I need to do?</span>The steps to follow.</li><li><h4>Criteria</h4><span>What does success look like?</span>How the work is judged.</li></ul>'+
+ '<div class="rule"><div class="was2"><h4>Before</h4><p>“After reading the article, reply to two classmates by Sunday.”</p></div><div><h4>After</h4><p>“To build on each other’s thinking, reply to two classmates by Sunday. In each reply, ask a thoughtful question, connect to a class idea, or add a real-world example. Show that you read and considered your classmate’s point.”</p></div></div>'+
+ '<details><summary>References</summary><div><ul><li><a href="https://udlguidelines.cast.org/more/frequently-asked-questions/" target="_blank" rel="noopener">CAST: UDL Guidelines, frequently asked questions (new tab)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26162104/" target="_blank" rel="noopener">Pashler and colleagues (2008), Learning Styles: Concepts and Evidence (new tab)</a></li><li><a href="https://citl.indiana.edu/teaching-resources/evidence-based/transparency.html" target="_blank" rel="noopener">Indiana University: Transparency in Learning and Teaching (new tab)</a></li></ul></div></details>'+
+ '<div class="row"><button type="button" class="go" id="next">Practice this</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ var boxes=[].slice.call(stage.querySelectorAll('[data-r]'));
+ function tally(){var n=boxes.filter(function(c){return c.checked;}).length;$('rc').textContent='Barriers read: '+n+' of '+BARRIERS.length;}
+ boxes.forEach(function(c){c.onchange=function(){c.closest('li').className=c.checked?'read':'';S.draft.read=boxes.filter(function(x){return x.checked;}).map(function(x){return +x.dataset.r;});save();tally();};});
+ tally();on('next',function(){xray();});on('back',function(){map();});
+}
+/* line, student question, three options, answer, why, repaired line */
+var SPOTS=[
+['Memo assignment.','Why are we writing this? When would I ever use it?',['Unclear purpose','No example','Limited participation'],0,'Nothing says what the memo builds or why it matters.','Memo assignment: practice persuading a busy decision maker, a skill you will use at work.'],
+['Write about a workplace communication problem.','Do I describe it, solve it, or both? Who is it for? How long?',['Low relevance','Unclear task','Narrow learning'],1,'The product, audience, steps, and length are all hidden.','Write a one-page memo to a manager that explains one communication problem and recommends a solution.'],
+['Use the company case from the textbook. No substitutions.','I have a real problem at my job. Why can I not use that?',['Unclear criteria','Unclear task','Low relevance'],2,'The goal does not depend on that one case, so students can safely connect it to their own world.','Use a problem from your job, a student group, or the textbook case.'],
+['Make it professional and good quality.','What counts as good? How will you grade it?',['Unclear criteria','Limited participation','Unclear purpose'],0,'“Professional” and “good” mean different things to different people.','A strong memo states the problem first, supports one recommendation with evidence, and uses a clear, respectful tone.'],
+['Follow the standard memo format.','I have never seen a memo. Can I look at one?',['Narrow learning','No example','Low relevance'],1,'“Standard” assumes students already know the form.','Follow the sample memo, which has notes pointing out the heading, opening, and recommendation.'],
+['To get feedback on your draft, speak up during Tuesday’s live session.','I work on Tuesdays, and I need time to think before I speak.',['Limited participation','Unclear criteria','No example'],0,'There is only one way to take part, and some students cannot use it.','Get draft feedback in the live session or by posting to the discussion by Tuesday night.'],
+['Your grade is based only on a timed, spoken summary of your memo.','I wrote a strong memo, but I freeze when I am timed.',['Unclear purpose','Narrow learning','Unclear task'],1,'The goal is to explain and recommend. Speaking against the clock is not part of it.','Your grade is based on the memo. Add a short summary as audio, video, or a written paragraph.']];
+function xray(){
+ var found=(S.draft.xray||[]).slice();
+ view(steps2(1)+head('Assignment X-ray','Find the hidden barriers')+
+ '<p>This sample assignment was written for practice, for BUS450 Professional and Technical Writing. It looks short and simple, but seven barriers are hiding in it. Select a line to see what a student might be thinking, then name the barrier.</p>'+
+ '<div class="example"><p><b>Learning goal:</b> Explain a workplace communication problem and recommend a solution to a decision maker.</p></div>'+
+ '<p class="stats" aria-live="polite"><span id="xc"></span></p><ol class="sheet2">'+SPOTS.map(function(s,i){return '<li><button type="button" data-s="'+i+'" aria-expanded="false" aria-controls="x'+i+'"></button><div class="probe" id="x'+i+'" hidden></div></li>';}).join('')+'</ol>'+
+ '<div id="xd"></div><div class="row"><button type="button" class="link" id="again">Review what you learned</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ var btns=[].slice.call(stage.querySelectorAll('[data-s]'));
+ function paint(i){
+  var s=SPOTS[i],ok=found.indexOf(i)>-1,b=btns[i];b.className=ok?'fixed':'';
+  b.innerHTML=ok?CHECK+'<span><small>Fixed: '+s[2][s[3]]+'</small>'+s[5]+'</span>':'<span><small>Line '+(i+1)+': select to X-ray</small>'+s[0]+'</span>';
+ }
+ function status(){
+  $('xc').textContent='Barriers found: '+found.length+' of '+SPOTS.length;
+  if(found.length===SPOTS.length&&!$('nx')){
+   $('xd').innerHTML='<div class="fb"><p><b>All seven found.</b> Read the lines again. The learning goal did not change and the thinking is just as demanding, but students can now find their way into it.</p></div><div class="row"><button type="button" class="go" id="nx">Apply it</button><button type="button" id="redo">Practice again</button></div>';
+   on('nx',function(){apply2();});on('redo',function(){S.draft.xray=[];save();xray();});size();
+  }
+ }
+ function close(){btns.forEach(function(b){b.setAttribute('aria-expanded','false');var p=$(b.getAttribute('aria-controls'));p.hidden=true;p.innerHTML='';});}
+ btns.forEach(function(b,i){paint(i);b.onclick=function(){
+  var was=b.getAttribute('aria-expanded')==='true';close();if(was){size();return;}
+  var s=SPOTS[i],p=$('x'+i),ok=found.indexOf(i)>-1;b.setAttribute('aria-expanded','true');p.hidden=false;
+  if(ok){p.innerHTML='<p><b>It said:</b> “'+s[0]+'”</p><p>'+s[4]+'</p>';size();return;}
+  p.innerHTML='<p class="say">A student wonders: “'+s[1]+'”</p><div class="picks" role="group" aria-label="Which barrier is this?">'+s[2].map(function(o,j){return '<button type="button" data-o="'+j+'">'+o+'</button>';}).join('')+'</div><p class="why" aria-live="polite"></p>';
+  [].forEach.call(p.querySelectorAll('[data-o]'),function(c){c.onclick=function(){
+   var j=+c.dataset.o,why=p.querySelector('.why');
+   if(j!==s[3]){c.setAttribute('aria-disabled','true');why.className='why no';why.textContent='Not quite. Think about what this student is missing, then try another.';size();return;}
+   found.push(i);S.draft.xray=found.slice();save();paint(i);p.innerHTML='<p class="why yes"><b>Yes, '+s[2][j].toLowerCase()+'.</b> '+s[4]+' The line above now shows one way to repair it.</p>';p.setAttribute('role','status');b.focus();status();size();
+  };});
+  size();
+ };});
+ status();on('again',function(){learn2();});on('back',function(){map();});
+}
+function apply2(){
+ var CHECKS=['It describes the design, not a weakness in students.','It is not part of the learning goal, so it is safe to reduce.'];
+ view(steps2(2)+head('Apply it','Name a barrier in your own item')+'<p>Now X-ray your item. Read it as a student seeing it for the first time, then choose the barrier that would matter most to fix.</p>'+
+ '<div class="example"><p><b>Your item:</b> <span style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(S.card.course)+'</span></p><p><b>Your learning goal:</b> '+esc(S.card.goal)+'</p></div>'+
+ '<fieldset><legend>Which barrier is it?</legend><div class="chips">'+BARRIERS.map(function(b){return '<label><input type="radio" name="bar" value="'+b[0]+'"'+(S.draft.bar===b[0]?' checked':'')+'>'+b[0]+'</label>';}).join('')+'</div></fieldset>'+
+ '<label for="b1">Where does it show up, and what might a student ask?</label><p class="hint" id="b1h">For example: The prompt only says “reflect,” so a student may ask, “Reflect on what, and how much?”</p><textarea id="b1" rows="4" aria-describedby="b1h"></textarea>'+
+ '<fieldset class="checks"><legend>Quick self-check</legend>'+CHECKS.map(function(c){return '<label><input type="checkbox">'+c+'</label>';}).join('')+'</fieldset>'+
+ '<p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="go" id="claim">Add to my card</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ keep(['b1']);
+ [].forEach.call(stage.querySelectorAll('[name=bar]'),function(r){r.onchange=function(){S.draft.bar=r.value;save();};});
+ on('back',function(){map();});
+ on('claim',function(){
+  var r=stage.querySelector('[name=bar]:checked'),v=$('b1').value.trim(),un=[].filter.call(stage.querySelectorAll('.checks input'),function(b){return !b.checked;});
+  $('b1').setAttribute('aria-invalid',String(v.length<15));
+  if(!r){$('err').textContent='Choose the barrier you found.';stage.querySelector('[name=bar]').focus();return;}
+  if(v.length<15){$('err').textContent='Describe where it shows up (at least 15 characters).';$('b1').focus();return;}
+  if(un.length){$('err').textContent='Check your barrier against both points. Edit it if one is not true yet.';un[0].focus();return;}
+  complete('barrier',r.value+': '+v,3);won('Part 2 complete','barrier','Barrier','You can now describe learner variability and spot barriers in course materials. Part 3 is now unlocked.');
+ });
+}
+
+/* ---------- part 3 ---------- */
+var PRIN=[
+{n:'Engagement',how:'How students connect with the learning',focus:'It addresses motivation, relevance, belonging, and the effort it takes to keep going.',pers:'Relational and Student-centered',
+ moves:['Let students choose a topic or context that matters to them.','Connect the task to real work they may do.','Invite students to set a personal learning goal.','Open the week with a short, welcoming note and a way to ask for help.']},
+{n:'Representation',how:'How students understand the learning',focus:'It makes information easier to perceive and make sense of.',pers:'Personalized',
+ moves:['Pair a reading with a captioned video or a transcript.','Add an infographic or diagram with a text description.','Define key terms before students need them.','Walk through one worked example.']},
+{n:'Action &amp; Expression',how:'How students show what they know',focus:'It offers suitable ways to practice, communicate, and demonstrate learning.',pers:'Experiential',
+ moves:['Offer an essay, a recorded presentation, or a portfolio.','Break a large task into checkpoints with feedback.','Share a checklist students can use to plan their work.','Allow practice before the graded attempt.']}];
+var PERS=[['Personalized','Clearer and more flexible ways to access, practice, and show learning.'],
+['Experiential','Learning connects to real-world tasks, examples, and applied work.'],
+['Relational','Courses feel welcoming, clear, supportive, and human.'],
+['Student-centered','Design starts with how students learn, not only with what faculty teach.']];
+function steps3(i){return steps(i).replace('Part 1 steps','Part 3 steps');}
+function learn3(){
+ var qs=['How can small teaching choices help more students succeed from the beginning?','Which of the three principles do you already use most?','What is one idea from the video that connects to your teaching?'];
+ view(steps3(0)+head('Part 3: The three UDL principles &middot; About 12 min','Three ways to open a path')+
+ '<div class="learnbox"><p><b>In this part, you’ll learn to:</b></p><ul><li>Recognize Engagement, Representation, and Action &amp; Expression</li><li>Match a teaching move to the barrier it reduces</li><li>Connect your choices to SFBU’s PERS framework</li></ul></div>'+
+ '<p>You have learned to spot barriers. Now you need ways to reduce them. UDL organizes those ways into <b>three principles</b>, and together they help students connect with the learning, understand it, and show what they know.</p>'+
+ '<h3>Watch and consider</h3><h4 class="vid-h">UDL for SFBU Faculty, short version</h4><div class="media-wrap"><div class="media-split"><div class="video"><video controls preload="metadata" playsinline poster="media/udl-principles-poster.jpg" aria-label="UDL for SFBU Faculty, short version, about 2 minutes"><source src="media/udl-principles.mp4" type="video/mp4"><track kind="captions" src="media/udl-principles.vtt" srclang="en" label="English" default>Your browser can’t play this video.</video></div>'+
+ '<div class="consider"><p class="watch">'+EYE+'As you watch, consider</p><ul class="ticks">'+qs.map(function(q){return '<li>'+q+'</li>';}).join('')+'</ul><p class="yt-fall">Video not playing? <a href="media/udl-principles.mp4" target="_blank" rel="noopener">Open the video file<span class="sr"> (new tab)</span></a>.</p></div></div></div>'+
+ '<p class="print-only">Video: UDL for SFBU Faculty, short version (about 2 minutes), in the CEPI Academy media folder.</p>'+
+ '<details><summary>Read instead of watching</summary><div><p>UDL is a practical framework for higher education that helps instructors design with learner variability in mind from the start, rather than waiting until students run into barriers. It asks faculty to think ahead about the goals, assessments, methods, and materials in a course.</p><p><b>Engagement</b> helps students connect with the learning through motivation, relevance, belonging, and meaningful participation. <b>Representation</b> helps students understand the learning by making information easier to access and make sense of. <b>Action &amp; Expression</b> helps students show what they know through suitable ways to practice, communicate, and demonstrate learning.</p><p>UDL does not lower expectations. It removes unnecessary barriers so more students can succeed in meaningful, challenging work.</p></div></details>'+
+ '<h3>Explore the three principles</h3><p>Select each principle to see what it supports and moves you can use.</p><p class="stats" aria-live="polite"><span id="tc"></span></p>'+
+ '<div class="tabs" role="tablist" aria-label="The three UDL principles">'+PRIN.map(function(p,i){return '<button type="button" role="tab" id="t'+i+'" aria-controls="tp'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'">'+p.n+'<span aria-hidden="true">'+CHECK+'</span></button>';}).join('')+'</div>'+
+ PRIN.map(function(p,i){return '<div class="tabp p'+i+'" role="tabpanel" id="tp'+i+'" aria-labelledby="t'+i+'" tabindex="0"'+(i?' hidden':'')+'><h4>'+p.how+'</h4><p>'+p.focus+'</p><p class="lab">Moves you can use</p><ul>'+p.moves.map(function(m){return '<li>'+m+'</li>';}).join('')+'</ul><p class="persline"><b>Supports PERS:</b> '+p.pers+'</p></div>';}).join('')+
+ '<h3>How UDL connects to PERS</h3><p>PERS describes the learning experience SFBU wants every student to have. UDL gives you a practical way to design for it.</p><ul class="pers">'+PERS.map(function(p){return '<li><h4>'+p[0]+'</h4><p>'+p[1]+'</p></li>';}).join('')+'</ul>'+
+ '<div class="note2"><p><b>Keep this idea in mind.</b> UDL is not about lowering expectations. It reduces unnecessary barriers so students can reach the same goals through clearer, more supportive paths.</p></div>'+
+ '<details><summary>References</summary><div><ul><li><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener">CAST: UDL Guidelines 3.0 (new tab)</a></li></ul></div></details>'+
+ '<div class="row"><button type="button" class="go" id="next">Practice this</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ var tabs=[].slice.call(stage.querySelectorAll('[role=tab]'));
+ function show(i,focus){
+  var seen=(S.draft.tabs||[0]).slice();if(seen.indexOf(i)<0)seen.push(i);S.draft.tabs=seen;save();
+  tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;t.className=seen.indexOf(j)>-1?'seen':'';$('tp'+j).hidden=j!==i;});
+  $('tc').textContent='Principles explored: '+seen.length+' of 3';if(focus)tabs[i].focus();size();
+ }
+ tabs.forEach(function(t,i){t.onclick=function(){show(i);};t.onkeydown=function(e){var j={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(j!==undefined){e.preventDefault();show(j,true);}};});
+ show(0);on('next',function(){lens(0);});on('back',function(){map();});
+}
+/* goal, situation, principle index, feedback, moves [text, feedback or '' if right], PERS */
+var LENS=[
+['Explain how supply and demand affect price.','The only explanation is a long, text-only reading, and many students arrive unsure of the key terms.',1,'The barrier is in how the information reaches students.',
+ [['Ask students to reread the chapter until it makes sense.','Rereading gives students no new way in.'],['Add a short captioned video, a labeled graph with a text description, and a list of key terms.',''],['Drop the graph questions from the exam.','That removes part of the goal instead of the barrier.']],'Personalized'],
+['Analyze an ethical dilemma using the course framework.','Everyone analyzes the same decades-old case, and the discussion falls flat.',0,'The barrier is that students cannot see why the case matters to them.',
+ [['Let students choose a current case, or bring one from work, and apply the same framework.',''],['Record an audio version of the same case.','That helps with access, but the case still feels distant.'],['Make the analysis optional.','Students would no longer have to practice the goal.']],'Relational and Student-centered'],
+['Explain and justify a design decision.','The only way to show it is a timed, live presentation.',2,'The barrier is that there is only one way to show the learning.',
+ [['Remove the justification requirement.','Justifying is the goal, so it stays.'],['Add a lecture slide about presentation skills.','The one narrow path is still there.'],['Offer a live talk, a recording, or a written brief, all scored with the same criteria.','']],'Experiential'],
+['Interpret a quarterly sales trend.','A chart uses only red and green lines to tell two regions apart, and no text explains it.',1,'The barrier is that some students cannot perceive the information.',
+ [['Label each line directly, use different line styles, and add a short text summary of the data.',''],['Tell students to ask a classmate which line is which.','Students should not depend on someone else to read course material.'],['Let students write about any topic instead.','That changes the goal of the task.']],'Personalized']];
+function lens(i){
+ var s=LENS[i],names=PRIN.map(function(p){return p.n;});
+ view(steps3(1)+head('UDL lens &middot; Situation '+(i+1)+' of '+LENS.length,'Choose the right lens')+
+ '<p>First, decide which principle would help most. Then choose the move that reduces the barrier and keeps the learning goal.</p>'+
+ '<ul class="pips" aria-hidden="true">'+LENS.map(function(x,j){return '<li class="'+(j<i?'y':'')+'"></li>';}).join('')+'</ul>'+
+ '<div class="scene" id="scene"><p class="goal"><b>Learning goal:</b> '+s[0]+'</p><p class="case">'+s[1]+'</p></div>'+
+ '<h3 id="q1">1. Which lens helps most?</h3><div class="picks" role="group" aria-labelledby="q1">'+names.map(function(n,j){return '<button type="button" data-l1="'+j+'">'+n+'</button>';}).join('')+'</div><p class="why" id="w1" aria-live="polite"></p>'+
+ '<div id="step2" hidden><h3 id="q2">2. Which move would you make?</h3><div class="moves" role="group" aria-labelledby="q2">'+s[4].map(function(m,j){return '<button type="button" data-m="'+j+'">'+m[0]+'</button>';}).join('')+'</div></div><div id="w2" aria-live="polite"></div>'+
+ '<div class="row"><button type="button" class="link" id="again">Review what you learned</button><button type="button" class="link" id="back">Back to your learning path</button></div>',i===0);
+ if(i){var h=stage.querySelector('h2');h.tabIndex=-1;h.focus();}
+ var one=[].slice.call(stage.querySelectorAll('[data-l1]')),two=[].slice.call(stage.querySelectorAll('[data-m]'));
+ on('again',function(){learn3();});on('back',function(){map();});
+ one.forEach(function(b){b.onclick=function(){
+  if(b.getAttribute('aria-disabled')==='true'||!$('step2').hidden)return;
+  var j=+b.dataset.l1,w=$('w1');
+  if(j!==s[2]){b.setAttribute('aria-disabled','true');w.className='why no';w.textContent='Not quite. Think about whether students are struggling to connect, to understand, or to show what they know.';size();return;}
+  b.className='on';b.setAttribute('aria-pressed','true');w.className='why yes';w.innerHTML='<b>Yes, '+names[j]+'.</b> '+s[3];$('step2').hidden=false;size();
+ };});
+ two.forEach(function(b){b.onclick=function(){
+  if(b.getAttribute('aria-disabled')==='true'||$('nx'))return;
+  var m=s[4][+b.dataset.m],w=$('w2');
+  if(m[1]){b.setAttribute('aria-disabled','true');w.innerHTML='<div class="fb no"><p><b>Try another.</b> '+m[1]+'</p></div>';size();return;}
+  b.className='on';b.setAttribute('aria-pressed','true');var end=i===LENS.length-1;
+  w.innerHTML='<div class="fb"><p><b>Strong move.</b> It reduces the barrier and the goal stays the same. <b>PERS:</b> '+s[5]+'.</p></div><div class="row"><button type="button" class="go" id="nx">'+(end?'Apply it':'Next situation')+'</button></div>';
+  on('nx',function(){end?apply3():lens(i+1);});size();
+ };});
+}
+function apply3(){
+ var CHECKS=['The principle matches the barrier I named.','My learning goal stays the same.'];
+ function chips(name,list){return '<div class="chips">'+list.map(function(v){return '<label><input type="radio" name="'+name+'" value="'+v+'"'+(S.draft[name]===v?' checked':'')+'>'+v+'</label>';}).join('')+'</div>';}
+ view(steps3(2)+head('Apply it','Explain why your change will help')+'<p>Choose the principle that answers your barrier. You will write the new version of your item in Part 4.</p>'+
+ '<div class="example"><p><b>Your learning goal:</b> '+esc(S.card.goal)+'</p><p><b>Your barrier:</b> '+esc(S.card.barrier)+'</p></div>'+
+ '<fieldset><legend>Which UDL principle will you use?</legend>'+chips('prin',PRIN.map(function(p){return p.n;}))+'</fieldset>'+
+ '<fieldset><legend>Which part of PERS does it support most?</legend><p class="hint">Engagement often supports Relational and Student-centered, Representation supports Personalized, and Action &amp; Expression supports Experiential.</p>'+chips('persv',PERS.map(function(p){return p[0];}))+'</fieldset>'+
+ '<label for="w3">This change will help because students can…</label><p class="hint" id="w3h">For example: see what a strong reflection includes before they start.</p><textarea id="w3" rows="3" aria-describedby="w3h"></textarea>'+
+ '<fieldset class="checks"><legend>Quick self-check</legend>'+CHECKS.map(function(c){return '<label><input type="checkbox">'+c+'</label>';}).join('')+'</fieldset>'+
+ '<p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="go" id="claim">Add to my card</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ keep(['w3']);
+ ['prin','persv'].forEach(function(n){[].forEach.call(stage.querySelectorAll('[name='+n+']'),function(r){r.onchange=function(){S.draft[n]=r.value;save();};});});
+ on('back',function(){map();});
+ on('claim',function(){
+  var p=stage.querySelector('[name=prin]:checked'),q=stage.querySelector('[name=persv]:checked'),v=$('w3').value.trim(),un=[].filter.call(stage.querySelectorAll('.checks input'),function(b){return !b.checked;});
+  $('w3').setAttribute('aria-invalid',String(v.length<15));
+  if(!p){$('err').textContent='Choose a UDL principle.';stage.querySelector('[name=prin]').focus();return;}
+  if(!q){$('err').textContent='Choose a part of PERS.';stage.querySelector('[name=persv]').focus();return;}
+  if(v.length<15){$('err').textContent='Explain how it helps (at least 15 characters).';$('w3').focus();return;}
+  if(un.length){$('err').textContent='Check your answer against both points. Edit it if one is not true yet.';un[0].focus();return;}
+  complete('why',p.value+': students can '+v.replace(/^students can\s+/i,'')+' PERS: '+q.value+'.',4);won('Part 3 complete','why','Why it helps','You can now use the three UDL principles and connect them to PERS. Part 4 is now unlocked.');
+ });
+}
+
+/* ---------- part 4 ---------- */
+function steps4(i){return steps(i).replace('Part 1 steps','Part 4 steps');}
+/* title, who says what, current item, goal, options [text, feedback or ''], principle line */
+var SCEN=[
+['The discussion prompt','Students are participating, but many replies are very short. I want to keep the discussion and make the path into it clearer.','Reply to two classmates by Sunday.','Students give fuller, more thoughtful replies.',
+ [['After reading the article, reply to two classmates by Sunday. In your reply, connect one idea from the reading to one idea from class.','This names what to connect, but it still does not show students how to build a fuller reply.'],
+  ['After reading the article, reply to two classmates by Sunday. You may respond with a short post, audio note, or video if that helps you share your thinking.','Choice of format helps, but students still do not know what a strong reply includes.'],
+  ['After reading the article, reply to two classmates by Sunday. Build on one classmate’s idea, ask one question, or add one example from the reading.',''],
+  ['Reply to two classmates by Sunday. Each reply must be at least 100 words.','A word count measures length, not thinking. Students can pad a reply without saying more.']],
+ 'Engagement, with a clear task. Students know how to take part with confidence.','Relational'],
+['The project proposal','Students turn in proposals, but many seem unsure what a strong one should include. I want to keep the assignment and make the purpose, task, and criteria clearer.','Complete the project proposal by Friday.','Students propose a project and explain the problem it solves.',
+ [['Complete the project proposal by Friday. Include the project goal, audience, and the problem you want to address.','This gives a starting point, but important expectations are still open, such as the solution.'],
+  ['Complete the project proposal by Friday. Include the goal, audience, main problem, proposed solution, and one question you still have.',''],
+  ['Complete the project proposal by Friday. You may use a memo, slide deck, or short recording to explain your idea.','Choice of format helps, but it does not say what content belongs in the proposal.'],
+  ['Complete a professional, thorough project proposal by Friday.','“Professional” and “thorough” mean different things to different people, so the expectations stay hidden.']],
+ 'Representation, with TILT. The purpose, task, and criteria are now easy to see.','Student-centered'],
+['The reflection','The goal is for students to explain what they learned. They do not need to use only one format. I want to keep the same goal and give students a better way to show their thinking.','Write a reflection by Sunday.','Students explain what they learned in their own words.',
+ [['Write a reflection by Sunday. Include one thing you learned and one example from the course.','This names the content, but it offers one format and no help connecting the reflection to their own experience.'],
+  ['Write a reflection by Sunday. You may submit it in text, audio, or video if that helps you explain your thinking.','More formats help, but students still do not know what to include.'],
+  ['Write a reflection by Sunday. Include one thing you learned, one connection to your experience, and one question you still have.','Close. The structure is clear, but there is still only one way to show learning, and this scenario asks for more than one.'],
+  ['Reflect by Sunday in writing, audio, or video. Include one thing you learned, one connection to your experience, and one question you still have.','']],
+ 'Action &amp; Expression. Students have clear content and more than one way to show it, held to the same expectations.','Experiential']];
+function learn4(){
+ view(steps4(0)+head('Part 4: Choose the UDL move &middot; About 11 min','Choose the move that fits')+
+ '<div class="learnbox"><p><b>In this part, you’ll learn to:</b></p><ul><li>Choose the smallest change that removes a barrier</li><li>Check that a revision keeps the learning goal</li><li>Rewrite one of your own course items</li></ul></div>'+
+ '<p>You can now spot barriers and name the three principles. The last skill is choosing a move. A good move is usually small: one clearer sentence, one added example, one more way to respond.</p>'+
+ '<h3>Three steps to a strong move</h3><ol class="method"><li><h4>Keep the goal</h4><p>Write what students must still learn or do. Do not change it.</p></li><li><h4>Name the barrier</h4><p>Ask what a student might not understand, connect with, or be able to show.</p></li><li><h4>Choose the lens and the smallest change</h4><p>Pick Engagement, Representation, or Action &amp; Expression, then change only what removes the barrier.</p></li></ol>'+
+ '<h3>See it in action</h3><div class="example"><p><b>Item:</b> “Complete the lab report.”</p><p><b>Goal:</b> Interpret results and support a claim with data.</p><p><b>Barrier:</b> Students do not know what a strong report looks like.</p><p><b>Lens:</b> Representation, with TILT.</p></div>'+
+ '<div class="rule"><div class="was2"><h4>Before</h4><p>“Complete the lab report.”</p></div><div><h4>After</h4><p>“Complete the lab report by Friday. Use the sample report to see what a strong one looks like. Include your claim, two pieces of data, and what they show.”</p></div></div>'+
+ '<h3>Three traps to avoid</h3><p>Some revisions sound helpful but leave the barrier in place. You will meet all three in the practice.</p>'+
+ '<ul class="lenses"><li><h4>Choice without guidance</h4>More formats are not enough if students still do not know what to include.</li><li><h4>Length instead of clarity</h4>A word count says how much to write, not what makes it strong.</li><li><h4>A changed goal</h4>If the change removes the learning itself, it lowers expectations.</li></ul>'+
+ '<details><summary>References</summary><div><ul><li><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener">CAST: UDL Guidelines 3.0 (new tab)</a></li><li><a href="https://citl.indiana.edu/teaching-resources/evidence-based/transparency.html" target="_blank" rel="noopener">Indiana University: Transparency in Learning and Teaching (new tab)</a></li></ul></div></details>'+
+ '<div class="row"><button type="button" class="go" id="next">Practice this</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ on('next',function(){scene(0);});on('back',function(){map();});
+}
+function scene(i){
+ var s=SCEN[i],end=i===SCEN.length-1;
+ view(steps4(1)+head('Scenario '+(i+1)+' of '+SCEN.length,'Choose the UDL move: '+s[0].toLowerCase())+
+ '<ul class="pips" aria-hidden="true">'+SCEN.map(function(x,j){return '<li class="'+(j<i?'y':'')+'"></li>';}).join('')+'</ul>'+
+ '<div class="scene" id="scene"><p class="goal"><b>An instructor says:</b> “'+s[1]+'”</p><p class="case"><span class="lab2">Current item</span>'+s[2]+'</p><p class="goal2"><b>Learning goal:</b> '+s[3]+'</p></div>'+
+ '<h3 id="q4">Which revision is the strongest?</h3><p class="hint">Look for the one that keeps the goal, gives a clear path, and removes the barrier.</p><div class="moves" role="group" aria-labelledby="q4">'+s[4].map(function(m,j){return '<button type="button" data-m="'+j+'">'+m[0]+'</button>';}).join('')+'</div><div id="w2" aria-live="polite"></div>'+
+ '<div class="row"><button type="button" class="link" id="again">Review what you learned</button><button type="button" class="link" id="back">Back to your learning path</button></div>',i===0);
+ if(i){var h=stage.querySelector('h2');h.tabIndex=-1;h.focus();}
+ on('again',function(){learn4();});on('back',function(){map();});
+ [].forEach.call(stage.querySelectorAll('[data-m]'),function(b){b.onclick=function(){
+  if(b.getAttribute('aria-disabled')==='true'||$('nx'))return;
+  var m=s[4][+b.dataset.m],w=$('w2');
+  if(m[1]){b.setAttribute('aria-disabled','true');w.innerHTML='<div class="fb no"><p><b>Not quite.</b> '+m[1]+' Try another.</p></div>';size();return;}
+  b.className='on';b.setAttribute('aria-pressed','true');
+  w.innerHTML='<div class="fb"><p><b>Strong move.</b> It keeps the goal, gives students a clear path, and removes the barrier. <b>UDL:</b> '+s[5]+' <b>PERS:</b> '+s[6]+'.</p></div><div class="row"><button type="button" class="go" id="nx">'+(end?'Apply it':'Next scenario')+'</button></div>';
+  on('nx',function(){end?apply4():scene(i+1);});$('nx').focus();size();
+ };});
+}
+function apply4(){
+ var CHECKS=['It keeps my learning goal the same.','It reduces the barrier I named.','A student could follow it without asking me a question.'];
+ var before=S.draft.f2||String(S.card.course||'').replace(/^[^:]*:\s*/,'');
+ view(steps4(2)+head('Make it yours','Rewrite your item')+'<p>Now put it all together. Rewrite your item so it removes the barrier you named and keeps your learning goal.</p>'+
+ '<div class="example"><p><b>Your item now:</b> <span style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(before)+'</span></p><p><b>Your learning goal:</b> '+esc(S.card.goal)+'</p><p><b>Your barrier:</b> '+esc(S.card.barrier)+'</p><p><b>Your lens:</b> '+esc(S.card.why)+'</p></div>'+
+ '<label for="m1">Your new version</label><p class="hint" id="m1h">For example: “By Sunday, share one idea you learned, one connection to your work, and one question you still have.”</p><textarea id="m1" rows="5" aria-describedby="m1h"></textarea>'+
+ '<label for="m2">Where and when will you use it?</label><p class="hint" id="m2h">For example: Week 3 reflection in BUS450.</p><input type="text" id="m2" aria-describedby="m2h">'+
+ '<label for="m3">How will you know it helped?</label><p class="hint" id="m3h">For example: More specific examples and fewer clarification emails.</p><input type="text" id="m3" aria-describedby="m3h">'+
+ '<fieldset class="checks"><legend>Quick self-check</legend>'+CHECKS.map(function(c){return '<label><input type="checkbox">'+c+'</label>';}).join('')+'</fieldset>'+
+ '<p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="go" id="claim">Add to my card</button><button type="button" class="link" id="back">Back to your learning path</button></div>');
+ keep(['m1','m2','m3']);on('back',function(){map();});
+ on('claim',function(){
+  var a=$('m1').value.trim(),b=$('m2').value.trim(),c=$('m3').value.trim(),un=[].filter.call(stage.querySelectorAll('.checks input'),function(x){return !x.checked;});
+  $('m1').setAttribute('aria-invalid',String(a.length<20||a===before.trim()));$('m2').setAttribute('aria-invalid',String(b.length<3));$('m3').setAttribute('aria-invalid',String(c.length<3));
+  if(a.length<20){$('err').textContent='Write your new version (at least 20 characters).';$('m1').focus();return;}
+  if(a===before.trim()){$('err').textContent='Your new version matches your original. Change it so it removes your barrier.';$('m1').focus();return;}
+  if(b.length<3){$('err').textContent='Say where and when you will use it.';$('m2').focus();return;}
+  if(c.length<3){$('err').textContent='Say how you will know it helped.';$('m3').focus();return;}
+  if(un.length){$('err').textContent='Check your new version against all three points. Edit it if one is not true yet.';un[0].focus();return;}
+  complete('move','Before: '+before.trim()+'\nAfter: '+a,5);complete('check','Where and when: '+b+'\nHow I will know: '+c,5);
+  won('Part 4 complete','move','Before and after','You rewrote a real course item. Your Action Card is complete. Download it as a PDF, then go to the assignment to submit it.');
+  var r=stage.querySelector('.win .row');r.insertAdjacentHTML('afterbegin','<button type="button" class="go" id="tocard">Download my Action Card</button><a class="btn2 sec" href="'+ASG+'" target="_top" rel="noopener">Go to the assignment</a>');$('back').className='';on('tocard',function(){var h=$('claim-h');h.tabIndex=-1;h.scrollIntoView({block:'start'});h.focus();});
+ });
+}
+
+/* ---------- training complete ---------- */
+var ASG='https://sfbu.instructure.com/courses/2578/assignments/53554',BOARD='https://bayley-boards.vercel.app/b/wi8o8h4ihg54',FORM='https://docs.google.com/forms/d/1wGsP3pR_0EIW10dEruZwRO-FE9gNAn6DR7tDD1tyRPE/viewform';
+var NEWTAB='<span class="sr"> (opens in a new tab)</span>';
+function done(){
+ view(head('You have reached the end','Training complete')+
+ '<p class="lead2">Thank you'+(S.name?', '+esc(S.name):'')+'! You now have a real course item that is clearer for more students, and a way of thinking you can use on the next one: keep the goal, name the barrier, and choose the smallest change.</p>'+
+ '<p class="ref2">Your card is with a facilitator now. Once you receive your grade and feedback, your completion badge follows within 2 weeks.</p>'+
+ '<h3>What to keep</h3><p>These are the ideas worth holding on to. Each fits a moment in your planning.</p>'+
+ '<ul class="keep"><li><b>The quick test</b>, when you are unsure whether to keep something: is it part of what students are meant to learn? If not, it is a barrier.</li><li><b>The three questions</b>, when you plan an activity: how will students connect, understand, and show what they know?</li><li><b>Purpose, task, and criteria</b>, before you post an assignment.</li><li><b>Your Action Card</b>, when you teach the item you changed. Check whether it helped.</li></ul>'+
+ '<h3>Share and learn with colleagues</h3><p>Post your before and after on the reflection board, and see what colleagues across SFBU are changing. You may find an idea to borrow. It is optional, and we would love to see you there.</p>'+
+ '<p><a class="btn2 sec" href="'+BOARD+'" target="_blank" rel="noopener">Go to the reflection board'+NEWTAB+'</a></p>'+
+ '<h3>We would love to hear what you think</h3><p>Your experience shapes the next version of this training. What worked, what was slow, what you wished we had covered: honest answers help us most.</p>'+
+ '<div class="task2"><p class="kick2">About 3 minutes</p><h4>Training feedback survey</h4><p>Six quick ratings and a few optional questions. <b>It is anonymous.</b></p><p><a class="btn2 pri" href="'+FORM+'" target="_blank" rel="noopener">Open the survey'+NEWTAB+'</a></p><p class="ref2">It opens in a new tab, so this page stays where it is.</p></div>'+
+ '<p class="note3"><b>One last thing.</b> You do not have to redesign a whole course at once. The next item you write with learner variability in mind is a real improvement for the students in front of you this term.</p>');
+ if(count()===6){$('claim-h').textContent='Your finished card';$('claim-msg').textContent='Download it again any time for your own records.';$('asg').hidden=$('asg-tip').hidden=true;}
+}
+
+/* ---------- card download ---------- */
+function done6(){return count()===6;}
+function sheet(){if(!done6()){$('sheet').innerHTML='<h1>Your Action Card is not complete yet</h1><p>Complete all six sections, then select Download my card.</p>';return;}var d=new Date(),when=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});$('sheet').innerHTML='<p>CEPI Academy · San Francisco Bay University</p><h1>My UDL Action Card</h1><p><b>Name:</b> '+esc(S.name||'')+'</p>'+PIECES.map(function(p){return '<h2>'+p[1]+'</h2><p>'+esc(S.card[p[0]])+'</p>';}).join('')+'<footer>Downloaded on '+when+' · CEPI Academy, Universal Design for Learning</footer>';}
+var opened=[],oldTitle=null;
+window.addEventListener('beforeprint',function(){opened=[].slice.call(document.querySelectorAll('details:not([open])'));opened.forEach(function(d){d.open=true;});if(document.body.classList.contains('print-card'))sheet();});
+window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});document.body.classList.remove('print-card');if(oldTitle!==null){document.title=oldTitle;oldTitle=null;}});
+$('nm').addEventListener('input',function(){S.name=this.value.trim();save();hud();});
+on('pdf',function(){if(!done6())return;if(!S.name){$('nm-err').textContent='Add your name before saving your card.';$('nm').focus();return;}$('nm-err').textContent='';document.body.classList.add('print-card');sheet();if(oldTitle===null)oldTitle=document.title;document.title='UDL Action Card - '+S.name;window.print();});
+on('demo',function(){demo=true;S={done:5,name:'Maria Zapiain',draft:{},card:{course:'BUS450 · Reflection: Write a reflection by Sunday.',goal:'Connect course ideas to their own work.',barrier:'Students do not know what to include or what a strong reflection looks like.',why:'Representation: clearer expectations. PERS: Student-centered.',move:'Before: Write a reflection by Sunday. After: By Sunday, share one idea you learned, one connection to your work, and one question you still have.',check:'Week 3. I will look for specific examples and fewer clarification emails.'}};map();$('claim-h').scrollIntoView({block:'nearest'});});
+var armed=false;on('reset',function(){if(!armed){armed=true;$('reset').textContent='Select again to erase everything';return;}armed=false;$('reset').textContent='Start over';if(demo){location.reload();return;}S={done:0,card:{},draft:{}};save();try{localStorage.removeItem('cepi.udl.view');}catch(x){}map();});
+function clearErr(){var e=$('err');if(e)e.textContent='';}
+stage.addEventListener('input',clearErr);stage.addEventListener('change',clearErr);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="assignments/53554"]');if(a){try{localStorage.setItem('cepi.udl.view','done');}catch(x){}}});
+if(location.hash==='#done')done();else map(false);
+window.addEventListener('hashchange',function(){if(location.hash==='#done')done();});
+})();
+
+(function(){
+var VKEY='cepi.udl.view',home=document.getElementById('home'),learn=document.getElementById('learn'),bar=document.getElementById('resume');
+function get(){try{return localStorage.getItem(VKEY);}catch(e){return null;}}
+function set(v){try{v?localStorage.setItem(VKEY,v):localStorage.removeItem(VKEY);}catch(e){}}
+function show(move){
+ var h=location.hash.slice(1),isL=h==='learn'||h==='done';
+ home.hidden=isL;learn.hidden=!isL;
+ if(h==='done')set('done');else if(isL&&get()!=='done')set('learn');
+ var g=get(),fin=g==='done';
+ bar.hidden=isL||!g;
+ if(!bar.hidden){bar.querySelector('p').textContent=fin?'Welcome back! You have finished all four parts.':'You were last in your learning path.';var a=bar.querySelector('a');a.textContent=fin?'Go to Training complete':'Pick up where you left off';a.setAttribute('href',fin?'#done':'#learn');document.getElementById('resume-x').textContent=fin?'Not now':'Start from the beginning';}
+ if(!move)return;
+ var anchor=!isL&&h&&h!=='home'&&document.getElementById(h),t=anchor||(isL?learn:home).querySelector('h1');
+ t.tabIndex=-1;try{t.focus({preventScroll:true});}catch(e){}
+ (anchor||(isL?learn:home)).scrollIntoView({block:'start'});
+}
+document.getElementById('resume-x').addEventListener('click',function(){set(null);bar.hidden=true;});
+window.addEventListener('hashchange',function(){show(true);});
+show(false);
+})();
+</script>
+</body></html>
