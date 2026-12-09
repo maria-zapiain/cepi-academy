@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CEPI Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2450; --blue:#253069; --teal:#006271; --plum:#513b75; --gold:#e0af6a;
+    --ink:#1a2131; --body:#3a4557; --muted:#5b6678;
+    --line:#e2e7f1; --line2:#dde3ee; --surface:#ffffff; --canvas:#f4f6fa; --tint:#eef1f8;
+    --radius:14px; --shadow:0 1px 2px rgba(20,28,56,.06), 0 8px 24px rgba(20,28,56,.07);
+    --shadow-lift:0 2px 4px rgba(20,28,56,.08), 0 14px 34px rgba(20,28,56,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--canvas); color:var(--body);
+    font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue)}
+  h1,h2,h3,h4{color:var(--ink); line-height:1.2; margin:0; font-weight:700}
+  .wrap{max-width:1300px; margin:0 auto; padding:0 22px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;
+     padding:12px 20px;border-radius:0 0 10px 0;text-decoration:none;font-weight:700}
+  .skip:focus{left:0}
+
+  /* ---------- top bar ---------- */
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--surface);border-bottom:1px solid var(--line)}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;
+     align-items:center;padding:54px 0 52px}
+  @media (max-width:940px){ .hero-in{grid-template-columns:1fr;gap:30px;padding:36px 0 34px} }
+  .hero h1{font-size:clamp(29px,3.05vw,40px);letter-spacing:-.6px;line-height:1.14;max-width:23ch;
+     position:relative;padding-left:22px}
+  .hero h1::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:5px;
+     border-radius:3px;background:var(--gold)}
+  .hero-lede{margin:18px 0 0;font-size:17.5px;max-width:50ch;color:var(--body);padding-left:22px}
+  .hero-facts{list-style:none;display:grid;gap:11px;margin:26px 0 0;padding:0 0 0 22px}
+  .hero-facts li{display:flex;align-items:flex-start;gap:12px;color:var(--muted);font-size:15px;line-height:1.45}
+  .hero-facts svg{width:21px;height:21px;flex:none;color:var(--teal);margin-top:2px}
+  .hero-facts b{display:block;color:var(--ink);font-size:16.5px;line-height:1.3}
+  .hero-cta{margin:26px 0 0;padding-left:22px}
+
+  .hero-video{margin:0}
+  .hv-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+     background:#f5f7fa;border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,28,56,.14)}
+  .hv-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#f5f7fa;object-fit:cover}
+  .hero-video figcaption{margin:16px 2px 0}
+  .hero-video figcaption b{display:block;color:var(--ink);font-size:17px}
+  .hero-video figcaption span{display:block;color:var(--muted);font-size:15px;margin-top:3px;max-width:46ch}
+
+  /* ---------- generic bits ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+     border:1px solid var(--line);color:var(--muted);border-radius:999px;
+     padding:6px 14px;font-size:14px;white-space:nowrap}
+  .chip svg{width:15px;height:15px;flex:none;opacity:.75}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .fbtn{font:inherit;font-size:14.5px;cursor:pointer;background:var(--surface);
+     border:1px solid var(--line);color:var(--body);border-radius:999px;padding:8px 17px}
+  .fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .fbtn:focus-visible,.btn:focus-visible,.save:focus-visible,.fab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;
+     border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:700;
+     text-decoration:none;cursor:pointer}
+  .btn:hover{background:#00505d}
+  .btn.ghost{background:var(--surface);color:var(--blue);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--tint)}
+  .btn svg{width:17px;height:17px}
+
+  /* ---------- layout ---------- */
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;padding:22px 0 18px;align-items:start}
+  .cols>.feed-col{display:contents}
+  .full-span{grid-column:1 / -1}
+  .board-in{align-items:center}
+  .cols>*{min-width:0}
+  /* keep the side column beside the trainings inside Canvas, whose own sidebar narrows the page */
+  @media (max-width:1100px){ .cols{grid-template-columns:minmax(0,1fr) 270px;gap:22px} .rail .fac li{flex-direction:column;align-items:flex-start;gap:10px} }
+  @media (max-width:720px){ .rail .fac li{flex-direction:row;align-items:center;gap:14px} }
+  @media (max-width:720px){ .cols{grid-template-columns:1fr} .rail{order:-1} }
+
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px}
+  .sec-h h2{font-size:24px;letter-spacing:-.3px}
+  .sec-h .sec-note{color:var(--muted);font-size:14.5px}
+
+  /* ---------- post cards ---------- */
+  #feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px;align-items:stretch}
+  #feed .post{margin:0;display:flex;flex-direction:column}
+  #feed .post[hidden]{display:none !important}
+  #feed .media{order:-1}
+  #feed .post-head{padding:14px 16px 0;align-items:center}
+  #feed .who b{font-size:15px;line-height:1.25}
+  #feed .who span{font-size:12.5px}
+  #feed .post-head .sp{display:none}
+  #feed .save{margin-left:auto}
+  .post{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+     box-shadow:var(--shadow);overflow:hidden;margin:0 0 20px}
+  .post:hover{box-shadow:var(--shadow-lift)}
+  .post-head{display:flex;align-items:center;gap:11px;padding:13px 16px}
+  .av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
+  .av svg{width:20px;height:20px}
+  .who b{display:block;color:var(--ink);font-size:15px}
+  .who span{display:block;color:var(--muted);font-size:13.5px}
+  .post-head .sp{flex:1}
+  .save{background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer;
+     color:var(--muted);font:inherit;font-size:13px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}
+  .save svg{width:15px;height:15px}
+  .save[aria-pressed="true"]{color:var(--teal);border-color:#b9dcd9;background:#eef7f6}
+  .save[aria-pressed="true"] svg{fill:var(--teal);stroke:var(--teal)}
+
+  .media{position:relative;aspect-ratio:16/9;background:linear-gradient(130deg,#1b2450,#253069 48%,#44336a);
+     display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
+  .media .play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);
+     display:grid;place-items:center;margin:0 auto 12px;border:2px solid rgba(255,255,255,.5)}
+  .media .play svg{width:20px;height:20px;margin-left:3px}
+  .media p{margin:0;font-size:13.5px;color:#cfd6ee;max-width:34ch}
+  .media-video{background:#161e42;padding:0}
+  .media-video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#161e42}
+  .media .len{position:absolute;right:12px;bottom:12px;background:rgba(10,14,34,.72);
+     color:#fff;border-radius:6px;padding:3px 9px;font-size:13px}
+
+  .post-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .tr-link{margin:0 0 10px}
+  .tr-link a{color:var(--muted);font-size:13.5px;text-decoration:underline}
+  .tr-link a:hover{color:var(--teal)}
+  .post-body h3{font-size:19px;letter-spacing:-.2px}
+  #feed .post-body h3{font-size:19px;line-height:1.3;margin-top:2px}
+  .post-body p.lede{margin:8px 0 0;color:var(--body)}
+  #feed .post-body p.lede{font-size:16px;line-height:1.6}
+  #feed .btn{padding:11px 18px;font-size:15.5px;width:100%;justify-content:center}
+  .meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+  #feed .chip{font-size:13px;padding:5px 11px}
+  .badge-line{margin:12px 0 0;padding:11px 13px;background:var(--tint);border-radius:9px;
+     color:var(--ink);font-size:14px;line-height:1.5}
+  .badge-line b{color:var(--blue)}
+  .post-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:auto 0 0;padding-top:14px}
+  .foot-note{color:var(--muted);font-size:14px;flex:1;min-width:180px}
+  #feed .foot-note{display:none}
+
+  /* accent per card */
+  .a-teal .av{background:var(--teal)} .a-blue .av{background:var(--blue)} .a-plum .av{background:var(--plum)}
+
+  /* ---------- rail ---------- */
+  .rail{display:grid;gap:18px;align-self:start}
+  @media (max-width:720px){ .rail{position:static} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+     box-shadow:var(--shadow);padding:20px}
+  .card h3{font-size:17px;margin:0 0 4px}
+  .card .sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .field{margin:0 0 12px}
+  .field label{display:block;font-size:14px;color:var(--ink);font-weight:700;margin:0 0 5px}
+  .field input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line2);
+     border-radius:9px;background:#fbfcfe;color:var(--ink)}
+  .field input:focus{outline:2px solid var(--teal);outline-offset:0;background:#fff}
+  .fsum{margin:4px 0 14px;display:grid;gap:11px}
+  .fsum>div{padding:11px 0 0;border-top:1px solid var(--line2)}
+  .fsum>div:first-child{border-top:0;padding-top:0}
+  .fsum dt{color:var(--muted);font-size:13px;letter-spacing:.02em}
+  .fsum dd{margin:2px 0 0;color:var(--ink);font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  .linkish{background:none;border:0;padding:0;font:inherit;font-size:14.5px;color:var(--teal);
+     cursor:pointer;text-decoration:underline}
+  .mini{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .mini li{position:relative;padding-left:18px;color:var(--ink);font-size:15px}
+  .mini li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .focus-pill{display:inline-flex;align-items:center;gap:8px;background:#eef7f6;border:1px solid #b9dcd9;
+     color:var(--teal);border-radius:999px;padding:6px 13px;font-size:13.5px;margin:0 0 12px}
+  .focus-pill svg{width:15px;height:15px;flex:none}
+  .focus-pill span{overflow-wrap:anywhere}
+  .saved-note{font-size:13.5px;color:var(--teal);min-height:19px;margin:2px 0 0}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line2)}
+  .steps li:first-child{border-top:0;padding-top:2px}
+  .steps .n{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+     color:#fff;font-size:13.5px;font-weight:700}
+  .steps b{display:block;color:var(--ink);font-size:15px}
+  .steps span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* ---------- reflection board ---------- */
+  .board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+     box-shadow:var(--shadow);overflow:hidden;margin:26px 0 26px}
+  .board-in{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;align-items:stretch}
+  @media (max-width:900px){ .board-in{grid-template-columns:1fr} .board-art{display:none} }
+  .board-copy{padding:26px 28px 24px}
+  .board-copy h2{font-size:23px;letter-spacing:-.3px}
+  .board-copy p{margin:10px 0 0;max-width:58ch}
+  .prompt-lead{margin:18px 0 8px;color:var(--ink);font-weight:700;font-size:15.5px}
+  .prompts{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+  .prompts li{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:15.5px}
+  .prompts span{width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--blue);
+     font-size:13.5px;font-weight:700;display:grid;place-items:center;flex:none}
+  .board-note{color:var(--muted);font-size:14.5px;margin:14px 0 0}
+  .board-art{position:relative;background:var(--tint);border-left:1px solid var(--line)}
+  .pn{position:absolute;border-radius:12px;padding:16px 16px 14px;color:#fff;
+     box-shadow:0 10px 24px rgba(20,28,56,.22)}
+  .pn::after{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-50%);
+     width:17px;height:17px;border-radius:50%;background:var(--gold);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+  .pn p{margin:0;font-size:14.5px;line-height:1.45}
+  .pn span{display:block;font-size:12.5px;opacity:.78;margin-top:9px;letter-spacing:.02em}
+  .pn1{width:216px;background:var(--teal);left:24px;top:26px;transform:rotate(-4deg)}
+  .pn2{width:216px;background:var(--blue);left:58px;top:160px;transform:rotate(3deg)}
+  .pn3{width:216px;background:var(--plum);left:20px;top:292px;transform:rotate(-2deg)}
+
+  /* ---------- reflection strip ---------- */
+  .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+  .strip::-webkit-scrollbar{height:8px}
+  .strip::-webkit-scrollbar-thumb{background:#c9d2e2;border-radius:99px}
+  .note{flex:0 0 min(320px,82vw);scroll-snap-align:start;border-radius:12px;padding:18px 19px;color:#fff;
+     box-shadow:var(--shadow)}
+  .note p{margin:0 0 12px;font-size:15.5px;line-height:1.55}
+  .note b{font-size:13.5px;opacity:.9;font-weight:700}
+  .n-teal{background:var(--teal)} .n-blue{background:var(--blue)} .n-plum{background:var(--plum)}
+
+  /* ---------- soon list ---------- */
+  details.soon{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+     box-shadow:var(--shadow);overflow:hidden}
+  details.soon>summary{cursor:pointer;padding:16px 20px;color:var(--ink);font-weight:700;list-style:none}
+  details.soon>summary::-webkit-details-marker{display:none}
+  details.soon>summary::after{content:"+";float:right;color:var(--muted);font-weight:400;font-size:20px;line-height:1}
+  details.soon[open]>summary::after{content:"–"}
+  .soon-list{margin:0;padding:0 20px 22px 42px;color:var(--ink);font-size:16px;line-height:1.9}
+  .soon-list li::marker{color:var(--gold)}
+
+  /* ---------- help ---------- */
+  .help{background:#fff;color:var(--body);border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin:6px 0 4px}
+  .help h3{color:var(--deep);font-family:var(--serif);font-weight:normal;font-size:22px;
+     padding-bottom:11px;border-bottom:2px solid var(--soft);margin:0}
+  .help p{color:var(--body);margin:12px 0 0}
+  .help a{color:var(--teal);font-weight:700}
+  .help .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
+     gap:18px 28px;margin:18px 0 0}
+  .help .two p{margin:0;color:var(--body);font-size:15px;line-height:1.6;
+     padding-top:12px;border-top:1px solid var(--line2)}
+  .help .two b{color:var(--ink);font-size:15.5px}
+  .help .mail{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line2);
+     color:var(--body);font-size:15.5px}
+  .help .mail a{color:var(--teal);font-weight:700}
+
+  #feed .empty{grid-column:1/-1}
+  .empty{background:var(--surface);border:1px dashed var(--line2);border-radius:var(--radius);
+     padding:30px;text-align:center;color:var(--muted)}
+  .fac-mini{display:inline-flex;align-items:center;gap:7px;margin-left:12px}
+  .fac-mini img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;
+     border:1.5px solid #fff;box-shadow:0 1px 4px rgba(20,28,56,.22)}
+  .fac-mini>span{color:var(--muted);font-size:13.5px;white-space:nowrap}
+  .fac-mini b{color:var(--ink);font-weight:700}
+  @media (max-width:520px){ .fac-mini>span{display:none} }
+
+  .fac{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+  .fac li{display:flex;gap:14px;align-items:center}
+  .fac-pic{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;
+     border:2px solid #fff;box-shadow:0 2px 10px rgba(20,28,56,.18)}
+  .fac-b{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .fac-b b{color:var(--ink);font-size:16px}
+  .fac-b>span{color:var(--muted);font-size:14px}
+  .fac-b a{color:var(--teal);font-size:14.5px;font-weight:700;word-break:break-word}
+
+  /* ---------- quieter surface treatment (reference-inspired) ---------- */
+  :root{ --paper:#f4f7fa; --soft:#eaf1f7; }
+  body{background:var(--paper)}
+
+  /* major blocks sit on white cards over the pale ground */
+  .sec-card{background:#fff;border:1px solid var(--line);border-radius:14px;
+     box-shadow:0 1px 2px rgba(20,28,56,.05);padding:26px 30px;margin:0 0 20px}
+  .sec-card > :first-child{margin-top:0}
+  .sec-card > :last-child{margin-bottom:0}
+
+  /* section headings: small icon, heading, hairline rule */
+  .sec-card h2{display:flex;align-items:center;gap:11px;margin:0 0 18px;padding:0 0 12px;
+     font-size:24px;letter-spacing:-.3px;color:var(--navy);
+     border-bottom:3px solid var(--soft)}
+  .sec-card h2 svg{width:22px;height:22px;flex:none;color:var(--teal)}
+  .sec-card h2 .sec-note{margin-left:auto;color:var(--muted);font-size:14px;font-weight:400}
+
+  /* cards inside a card lose their own chrome */
+  .sec-card .card{background:none;border:0;box-shadow:none;padding:0}
+  .sec-card .card + .card{margin-top:22px;padding-top:22px;border-top:1px solid var(--line2)}
+
+  .feed-h{display:flex;align-items:center;gap:11px;margin:4px 0 16px;padding:0 0 12px;
+     font-size:25px;letter-spacing:-.3px;color:var(--navy);border-bottom:3px solid var(--soft)}
+  .feed-h svg{width:22px;height:22px;flex:none;color:var(--teal)}
+  .feed-h .sec-note{margin-left:auto;color:var(--muted);font-size:14.5px;font-weight:400}
+  .board-h{display:flex;align-items:center;gap:11px}
+  .board-h svg{width:22px;height:22px;flex:none;color:#b7e3e4}
+
+  /* the sidebar cards pick up the same header treatment */
+  .rail .card h3{display:flex;align-items:center;gap:10px;padding:0 0 11px;
+     border-bottom:3px solid var(--soft);color:var(--navy)}
+  .rail .card{border-radius:14px;box-shadow:0 1px 2px rgba(20,28,56,.05)}
+
+  /* "trainings in development" reads as a quiet card, not an accordion */
+  details.soon{background:#fff;border:1px solid var(--line);border-radius:14px;
+     box-shadow:0 1px 2px rgba(20,28,56,.05)}
+
+  /* the ground now shows, so the page breathes without extra rules */
+  .post{box-shadow:0 1px 2px rgba(20,28,56,.05)}
+  .board{box-shadow:0 1px 2px rgba(20,28,56,.05)}
+  .filters{margin-bottom:18px}
+  .resume{box-shadow:0 1px 2px rgba(20,28,56,.05)}
+
+  /* ---------- typography: serif section headings, sans body ---------- */
+  :root{ --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif; --deep:#00304F; }
+
+  .feed-h,
+  .board-h,
+  .rail .card h3,
+  .sec-h h2,
+  details.soon > summary{
+     font-family:var(--serif);
+     font-weight:normal;
+     letter-spacing:0;
+     color:var(--deep);
+  }
+  .feed-h{font-size:27px}
+  .board-h{color:#fff}
+  .rail .card h3{font-size:20px}
+  details.soon > summary{font-size:19px}
+
+  /* the training card headlines read as editorial, not as UI labels */
+  .post-body h3{font-family:var(--serif);font-weight:normal;color:var(--deep);
+     font-size:23px;line-height:1.32;letter-spacing:0}
+
+  /* small labels stay sans, so the contrast between the two is doing the work */
+  .kicker,.eyebrow,.sec-note,.meta,.badge-line{font-family:inherit}
+
+  /* ================= reference-style pass ================= */
+
+  /* 1. a compact header band, not a tall hero */
+  .hero{padding:34px 0 30px !important}
+  .hero h1{font-size:clamp(26px,3.2vw,38px) !important;line-height:1.15 !important;letter-spacing:-.5px}
+  .hero .lede{font-size:16.5px !important;line-height:1.6 !important;max-width:none}
+
+  /* 2. one consistent card: same padding, same radius, same hairline, everywhere */
+  .post,.rail .card,.board,details.soon,.resume,.help{
+     border-radius:10px !important;
+     border:1px solid var(--line) !important;
+     box-shadow:none !important;
+     background:#fff;
+  }
+  .rail .card,details.soon{padding:21px 24px !important}
+  .post-body{padding:21px 24px !important}
+  .board{padding:0 !important}
+  .board-in{padding:26px 28px !important}
+
+  /* 3. a tighter type scale: body 16/1.65, headings smaller than they were */
+  body{font-size:16px;line-height:1.65}
+  .post-body h3{font-size:20px !important;margin:0 0 10px}
+  .post-body p{font-size:15.5px;line-height:1.6}
+  .rail .card h3{font-size:17px !important;margin:0 0 12px}
+  .rail .card p,.rail .card li{font-size:14.5px;line-height:1.55}
+  .feed-h{font-size:21px !important;padding-bottom:9px !important;border-bottom-width:2px !important}
+
+  /* 4. color discipline: navy and teal carry the page; accents only where they mean something */
+  .how li .n{background:var(--teal) !important;color:#fff !important}
+  .how li:nth-child(4) .n,.how li:nth-child(5) .n{background:var(--navy) !important;color:#fff !important}
+  .chip,.meta span{background:#fff !important;border:1px solid var(--line) !important;color:var(--muted) !important}
+  .badge-line{background:var(--soft) !important;border:0 !important;color:var(--ink) !important}
+
+  /* 5. less chrome on the small controls */
+  .fbtn{border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:none}
+  .fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+  .save{border-radius:8px;border:1px solid var(--line);box-shadow:none}
+  .btn{border-radius:8px;box-shadow:none}
+
+  /* match the training: serif section headings, hairline rule */
+  .feed-h,.board-h,.rail .card h3{
+     font-family:var(--serif);font-weight:normal;color:var(--deep);letter-spacing:0}
+  .post-body h3,details.soon > summary{font-family:inherit;font-weight:700;color:var(--ink)}
+  .feed-h{border-bottom:2px solid var(--soft)}
+  .rail .card h3{border-bottom:2px solid var(--soft)}
+
+  .rail .card h3,.help h3{display:flex;align-items:center;gap:10px}
+  .rail .card h3 svg,.help h3 svg{width:20px;height:20px;flex:none;color:var(--teal)}
+  .feed-h svg,.board-h svg{width:22px;height:22px}
+
+/* ===== CEPI heading system ===== */
+/* ============================================================
+   CEPI Academy heading system — one ladder, every page, every training.
+   Appended last so it wins over the component rules that came before.
+
+   The ladder is carried by four things at once, not by size alone:
+   family, size, weight, color. That way the hierarchy still reads
+   when two levels sit close together, and at 200% zoom.
+
+   H1  banner only      Plex Sans      clamp 30-46 / 21-27   700   white on navy
+   H2  section opener   Plex Serif   26 (22 boxed)      normal   #00304F + rule
+   H3  sub-section      Plex Sans      20                    700   #1b2450
+   H4  labeled block    Plex Sans      17                    700   #1a2131
+   H5  smallest label   Plex Sans      15.5                  700   #3a4557
+
+   Serif marks exactly one idea: "a new section begins." Nothing else
+   in the build uses it, so the page reads as two fonts, not four.
+   ============================================================ */
+
+/* ---- shared base ------------------------------------------ */
+h1,h2,h3,h4,h5{
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-weight:700; color:var(--ink); line-height:1.25;
+  letter-spacing:-.2px; text-wrap:balance;
+}
+
+/* ---- H2 — a new section begins ---------------------------- */
+.sec-open h2,.sec-h h2{
+  font-family:var(--serif); font-weight:400; color:var(--deep);
+  font-size:26px; line-height:1.28; letter-spacing:0;
+  margin:0; padding:0; border:0;
+}
+.sec-open h2::before,.sec-h h2::before{display:none}
+/* the hairline sits on the row, so it spans the full text width */
+.sec-h{padding:0 0 11px; border-bottom:2px solid #cfdae9; margin:0 0 18px}
+.sec-open .sec-h{margin:0}
+.sec-h .sec-note{align-self:center}
+
+/* a section heading inside a panel: same voice, no rule, one step down */
+.next h2,.task h2,.qc h2,.picker h2,.board-copy h2{
+  font-family:var(--serif); font-weight:400; color:var(--deep);
+  font-size:22px; line-height:1.3; letter-spacing:0;
+  margin:0 0 10px; padding:0; border:0;
+}
+
+/* ---- H3 — a sub-section within a section ------------------ */
+h3,
+.xp h3,.s-panel h3,.fl-b h3,.answer h3,.s8b h3,.card h3,
+.post-body h3,#feed .post-body h3,.rail .card h3{
+  font-family:inherit; font-weight:700; color:var(--navy);
+  font-size:20px; line-height:1.3; letter-spacing:-.2px;
+  margin:30px 0 10px;
+}
+/* headings that sit in their own header bar keep their own spacing */
+.ai-head h3{color:#fff; font-size:20px; margin:0; line-height:1.3}
+.card h3,.rail .card h3,.post-body h3,#feed .post-body h3{margin:0 0 10px}
+.s-panel h3,.xp h3,.fl-b h3,.answer h3,.s8b h3{margin:0 0 10px}
+
+/* ---- H4 — a labeled block inside a sub-section ------------ */
+h4,h4.sub,.tabpanel h4,.p-card h4{
+  font-family:inherit; font-weight:700; color:var(--ink);
+  font-size:17px; line-height:1.35; letter-spacing:-.1px;
+  margin:22px 0 7px; padding:0;
+}
+h4.sub::after{display:none}
+.p-card h4,.card h4{margin:0 0 5px}
+.tabpanel h4{margin:0 0 10px}
+
+/* ---- H5 — the smallest label ------------------------------ */
+h5,.tabpanel h5{
+  font-family:inherit; font-weight:700; color:#3a4557;
+  font-size:15.5px; line-height:1.4; letter-spacing:.1px;
+  margin:18px 0 6px; padding:0;
+}
+
+/* ---- the one rule that keeps boxes tidy -------------------- */
+/* any heading that opens a box has no space above it */
+.card,.p-card,.s-panel,.xp,.fl-b,.answer,.s8b,.tabpanel,
+.next,.task,.qc,.picker,.board-copy,.help,.sec-h,.ai-head,.b{
+  --box:1;
+}
+.card > :is(h2,h3,h4,h5):first-child,
+.p-card > :is(h2,h3,h4,h5):first-child,
+.s-panel > :is(h2,h3,h4,h5):first-child,
+.xp > :is(h2,h3,h4,h5):first-child,
+.fl-b > :is(h2,h3,h4,h5):first-child,
+.answer > :is(h2,h3,h4,h5):first-child,
+.s8b > :is(h2,h3,h4,h5):first-child,
+.tabpanel > :is(h2,h3,h4,h5):first-child,
+.next > :is(h2,h3,h4,h5):first-child,
+.task > :is(h2,h3,h4,h5):first-child,
+.qc > :is(h2,h3,h4,h5):first-child,
+.picker > :is(h2,h3,h4,h5):first-child,
+.board-copy > :is(h2,h3,h4,h5):first-child,
+.b > :is(h2,h3,h4,h5):first-child{margin-top:0}
+
+/* ---- H1 stays as built, banner only ------------------------ */
+.band h1{font-family:inherit; color:#fff}
+
+/* home page: the same ladder, overriding the earlier !important rules */
+
+/* page section openers keep the serif voice and the full-width hairline */
+.feed-h,.board-h{font-family:var(--serif) !important;font-weight:400 !important;
+  color:var(--deep) !important;font-size:26px !important;line-height:1.28 !important;
+  letter-spacing:0 !important;margin:0 0 18px !important;
+  padding:0 0 11px !important;border-bottom:2px solid #cfdae9 !important}
+
+/* card titles are H3s, so they take the H3 treatment, serif and all rules off */
+.rail .card h3,.help h3,.post-body h3,#feed .post-body h3{
+  font-family:inherit !important;font-weight:700 !important;color:var(--navy) !important;
+  font-size:20px !important;line-height:1.3 !important;letter-spacing:-.2px !important;
+  margin:0 0 12px !important;padding:0 !important;border:0 !important}
+.rail .card h3,.help h3{display:flex;align-items:center;gap:10px}
+.rail .card h3 svg,.help h3 svg{width:20px;height:20px;flex:none;color:var(--teal)}
+.post-body h3{margin:0 0 10px !important}
+.sec-card h2{font-family:var(--serif) !important;font-weight:400 !important;
+  color:var(--deep) !important;font-size:26px !important;letter-spacing:0 !important;
+  border-bottom:2px solid #cfdae9 !important}
+
+/* ===== end heading system ===== */
+
+/* ===== CEPI pill system ===== */
+/*
+   One rule decides the shape:
+
+     Fully round (999px)  =  a word ABOUT the content. Read it.
+     Rounded rect (10px)  =  something you press. A tab, a filter, a button.
+
+   So shape carries meaning on its own, before color does. Nothing that is
+   only decorative gets a pill, and nothing clickable gets one either.
+
+   Three roles, and only three:
+
+     .kicker   names the block it sits above      uppercase, 12.5px
+     .badge    carries a value that varies         sentence case, 13.5px
+     .chip     a neutral fact, in a row            sentence case, 14px, no fill
+
+   Color never carries the meaning. The word inside always says it, so a
+   reader who cannot tell teal from plum loses nothing.
+   ----------------------------------------------------------------- */
+
+:root{
+  --pill-teal-bg:#e3f1f2;  --pill-teal-fg:#00545f;  --pill-teal-ln:#bcdde0;
+  --pill-blue-bg:#eef1f8;  --pill-blue-fg:#253069;  --pill-blue-ln:#ccd5ea;
+  --pill-plum-bg:#f3effa;  --pill-plum-fg:#49306e;  --pill-plum-ln:#ddd2ee;
+  --pill-amber-bg:#fbf2e2; --pill-amber-fg:#75530f; --pill-amber-ln:#ecd9b4;
+  --pill-grey-bg:#eef1f8;  --pill-grey-fg:#3a4557;  --pill-grey-ln:#dbe1ee;
+}
+
+/* ---- 1. Kicker: names the block it sits above ---------------- */
+.kicker,.tag-eyebrow,.xp-k,.s-k{
+  display:inline-block; margin:0 0 10px; padding:5px 13px;
+  border-radius:999px; border:1px solid var(--pill-blue-ln);
+  background:var(--pill-blue-bg); color:var(--pill-blue-fg);
+  font-size:12.5px; font-weight:600; line-height:1.4;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+
+/* ---- 2. Badge: carries a value that varies ------------------- */
+.badge,.lv-b,.mod .tag{
+  display:inline-block; margin:0 0 12px; padding:5px 13px;
+  border-radius:999px; border:1px solid var(--pill-blue-ln);
+  background:var(--pill-blue-bg); color:var(--pill-blue-fg);
+  font-size:13.5px; font-weight:600; line-height:1.4;
+  letter-spacing:0; text-transform:none;
+}
+.mod .tag{margin:8px 8px 0 0}
+
+/* ---- 3. Chip: a neutral fact, never filled ------------------- */
+.chip,.pills li{
+  display:inline-flex; align-items:center; gap:7px;
+  border-radius:999px; padding:6px 14px;
+  background:none; border:1px solid var(--line);
+  color:var(--muted); font-size:14px; font-weight:400;
+  letter-spacing:0; text-transform:none; white-space:nowrap;
+}
+.pills li{border-color:rgba(255,255,255,.42); color:#fff; font-size:15px; padding:8px 18px}
+
+/* ---- color variants, for kickers and badges only ------------- */
+.t-teal,.k-teal,.b-teal{background:var(--pill-teal-bg);color:var(--pill-teal-fg);border-color:var(--pill-teal-ln)}
+.t-blue,.k-blue,.b-blue{background:var(--pill-blue-bg);color:var(--pill-blue-fg);border-color:var(--pill-blue-ln)}
+.t-plum,.k-plum,.b-plum{background:var(--pill-plum-bg);color:var(--pill-plum-fg);border-color:var(--pill-plum-ln)}
+.t-gold,.k-amber,.b-amber,.tag-start{background:var(--pill-amber-bg);color:var(--pill-amber-fg);border-color:var(--pill-amber-ln)}
+.k-grey,.b-grey{background:var(--pill-grey-bg);color:var(--pill-grey-fg);border-color:var(--pill-grey-ln)}
+
+/* the solid fill is reserved for the one value that matters most on a page */
+.b-solid,.lv-aa .lv-b,.tag-pick{
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.lv-a .lv-b{background:var(--pill-blue-bg);color:var(--pill-blue-fg);border-color:var(--pill-blue-ln)}
+.lv-aaa .lv-b{background:var(--pill-plum-bg);color:var(--pill-plum-fg);border-color:var(--pill-plum-ln)}
+
+/* a kicker on a dark surface has no fill, only the word */
+.ai-k,.kicker-dark{
+  display:block; margin:0; padding:0; background:none; border:0;
+  color:#b7e3e4; font-size:12.5px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+}
+
+/* ---- anything you press is a rounded rectangle, not a pill --- */
+.tab,.fbtn,.save,.btn,.pick,.q-check,.qc-check,.mod .go,button.chip{
+  border-radius:10px;
+}
+
+/* ===== end pill system ===== */
+
+/* ===== CEPI print rules ===== */
+/*
+   Faculty print these pages. By default a printed copy carries only the one
+   open tab and every accordion still shut, which means most of the content
+   silently does not exist on paper. Printing opens everything.
+   ----------------------------------------------------------------- */
+@media print{
+  /* every tab panel prints, in order, each with its own heading already */
+  [role="tabpanel"][hidden],[role="tabpanel"]{
+    display:block !important; visibility:visible !important;
+    page-break-inside:auto; break-inside:auto;
+    border:0 !important; box-shadow:none !important;
+    padding:0 0 4px !important; margin:0 0 18px !important;
+    border-top:1px solid #bbb !important; padding-top:14px !important;
+  }
+  /* the buttons are useless on paper */
+  .tablist,.tab-back,.prog,.resume,.onpage,.crumb,.strip,.fbtn,.save,
+  .q-check,.qc-check,.btn,.pick,.skip{display:none !important}
+
+  /* every accordion prints open */
+  details{display:block !important}
+  details > *{display:revert !important}
+  summary{list-style:none;font-weight:700;color:#000;margin:0 0 6px}
+  summary::-webkit-details-marker{display:none}
+
+  /* paper, not screen */
+  body{background:#fff !important;color:#000;font-size:11.5pt;line-height:1.5}
+  .view[hidden]{display:none !important}
+  .band,.band-sm{background:#fff !important;color:#000 !important;
+    border-bottom:2px solid #000;padding:0 0 10px}
+  .band h1,.band .eyebrow,.band-lede{color:#000 !important}
+  .band::after{display:none}
+  .pills li{border-color:#999 !important;color:#000 !important}
+  .card,.p-card,.s-panel,.xp,.fl-b,.tabpanel,.callout,.ai,.qc,.task,.next{
+    box-shadow:none !important;break-inside:avoid}
+  figure,table,.fig{break-inside:avoid}
+  h2,h3,h4,h5{break-after:avoid;color:#000 !important}
+  img{max-width:100% !important}
+
+  /* a printed link is useless unless you can read where it goes */
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9.5pt;color:#444;
+    word-break:break-all}
+  a[href^="#"]::after{content:""}
+
+  /* videos cannot print, so say so rather than leaving a grey rectangle */
+  iframe{display:none !important}
+  .vid::after,.video::after{content:"Video — watch this online.";
+    display:block;font-style:italic;color:#444}
+}
+/* ===== end print rules ===== */
+
+/* ===== CEPI step list ===== */
+/*
+   For a set of things the reader has to work through, not choose between.
+   Everything visible at once as a closed row; content opens in place, so the
+   page never jumps and find-in-page can still reach the words inside.
+   Only one opens at a time, which keeps the view height predictable inside
+   the fixed-height Canvas frame.
+   ----------------------------------------------------------------- */
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--surface);margin:6px 0 22px}
+.steps details{border-bottom:1px solid var(--line2)}
+.steps details:last-child{border-bottom:0}
+
+.steps summary{display:block;cursor:pointer;list-style:none;padding:0}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary::marker{content:""}
+.steps summary:hover{background:var(--tint)}
+.steps summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+
+.steps .step-h{display:flex;align-items:center;gap:13px;margin:0;padding:14px 18px;
+  font-size:17px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.1px}
+.steps .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);
+  color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:600;
+  line-height:1;transition:background .15s ease,color .15s ease}
+.steps details[open] > summary .num{background:var(--teal);color:#fff}
+.steps .caret{margin-left:auto;flex:none;width:17px;height:17px;color:var(--muted);
+  transition:transform .18s ease}
+.steps details[open] > summary .caret{transform:rotate(180deg)}
+
+.steps details[open]{background:#fcfdff;box-shadow:inset 3px 0 0 var(--teal)}
+.steps .inner{padding:0 20px 20px 57px;border-top:1px solid var(--line2);margin-top:-1px}
+.steps .inner > :first-child{margin-top:14px}
+.steps .inner > :last-child{margin-bottom:0}
+
+/* the walkthrough videos sit a little tighter inside a step */
+.steps .inner .vid,.steps .inner .fig{margin:14px 0}
+
+@media (max-width:620px){
+  .steps .step-h{padding:13px 14px;gap:11px;font-size:16px}
+  .steps .inner{padding:0 14px 18px 14px}
+}
+@media print{
+  .steps details{break-inside:avoid}
+  .steps .caret{display:none}
+  .steps details[open]{box-shadow:none}
+}
+/* ===== end step list ===== */
+
+/* ===== CEPI tablist navigation ===== */
+/*
+   A tablist stays one row at every width and scrolls sideways rather than
+   wrapping into a stack of full-width buttons. The arrows and the count are
+   what tell a reader the other options exist, since a swipe is invisible
+   until you try it. They hide themselves when the row already fits.
+   ----------------------------------------------------------------- */
+.tabnav{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.tabnav .scrollwrap{flex:1;min-width:0}
+.tabnav .tablist{margin:0;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;
+  scroll-snap-type:x proximity;padding:2px 2px 10px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#c9d2e2 transparent}
+.tabnav .tablist .tab{flex:none;scroll-snap-align:start;white-space:nowrap}
+.tabnav .tablist::-webkit-scrollbar{height:6px}
+.tabnav .tablist::-webkit-scrollbar-thumb{background:#c9d2e2;border-radius:99px}
+.tabnav .tablist::-webkit-scrollbar-track{background:transparent}
+
+.tnav{flex:none;width:38px;height:38px;border-radius:10px;cursor:pointer;
+  background:var(--teal);border:1px solid var(--teal);color:#fff;
+  display:grid;place-items:center;transition:background .15s ease,border-color .15s ease}
+.tnav:hover{background:#00545f;border-color:#00545f}
+.tnav:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tnav[disabled]{background:var(--surface);border-color:var(--line);color:#aab3c4;cursor:default}
+.tnav svg{width:19px;height:19px}
+
+.tcount{margin:0 0 14px;font-size:13.5px;font-weight:600;color:var(--muted);
+  font-variant-numeric:tabular-nums}
+
+/* when every tab already fits, the controls are noise */
+.tabnav.tidy{display:block}
+.tabnav.tidy .tnav{display:none}
+.tabnav.tidy .tablist{overflow-x:visible;flex-wrap:wrap;flex-direction:row;padding-bottom:0}
+.tcount[hidden]{display:none}
+
+@media print{.tabnav .tnav,.tcount{display:none !important}}
+/* ===== end tablist navigation ===== */
+
+/* help card: navy and short, the same as every training page */
+.help{background:var(--navy) !important;color:#fff;border:0 !important;border-radius:var(--radius);padding:24px 28px !important;--focus:#e0af6a}
+.help h2{font-family:var(--serif) !important;font-weight:400 !important;color:#fff !important;font-size:22px !important;line-height:1.3;margin:0 !important;padding:0;border:0;display:block}
+.help p{color:#dfe4f5 !important;margin:8px 0 0 !important;font-size:16px}
+.help .two{display:flex !important;flex-wrap:wrap;gap:10px 40px;margin:14px 0 0 !important;border:0}
+.help .two p{margin:0 !important;padding:0 !important;border:0 !important;color:#dfe4f5 !important;font-size:16px !important}
+.help .two b{color:#fff !important;font-size:16px !important}
+.help a{color:#fff !important;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* reflection board: the supplied graphic */
+.board-art{display:flex;flex-direction:column;justify-content:flex-start;padding:22px 20px 0;overflow:hidden}
+.board-art img{display:block;width:100%;max-width:330px;height:auto;margin:0 auto}
+.board-cap{margin:10px auto 18px;max-width:330px;color:#5b6678;font-size:13px;line-height:1.5;text-align:center}
+@media (max-width:900px){.board-art{display:flex !important;border-left:0;border-top:1px solid var(--line);padding:20px 18px 0}.board-art img{max-width:280px}}
+
+/* keyboard focus (BUILD-RULES): plum on light backgrounds, gold on dark ones, on every control */
+:root{--focus:#513b75}
+.band,.help,.skip,.ai-head,.submit-box{--focus:#e0af6a}
+:focus-visible{outline:3px solid var(--focus) !important}
+[tabindex="-1"]:focus-visible,.band h1:focus-visible{outline:none !important}
+.skip{--focus:#513b75}
+/* videos: the ring sits inside the player, since the cards clip anything outside */
+.media video:focus-visible{outline:3px solid #e0af6a !important;outline-offset:-4px !important}
+.hv-frame video:focus-visible{outline:3px solid #513b75 !important;outline-offset:-4px !important}
+
+.board-pick{margin:18px 0 10px !important;font-weight:600;color:var(--ink)}
+.board-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.board-btns .btn{margin:0}
+
+.board-tip{margin:14px 0 0 !important;font-size:15px;color:var(--muted)}
+.board-where{margin:18px 0 0;padding:14px 18px;border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 10px 10px 0}
+.board-where p{margin:0 !important;color:var(--ink)}
+
+.hero-logo{display:block;width:min(330px,100%);height:auto;margin:0 0 26px 22px}
+@media (max-width:600px){.hero-logo{width:min(270px,calc(100% - 22px));margin:0 0 22px 22px}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#feed">Skip to the trainings</a>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <img class="hero-logo" src="media/cepi-logo.png" width="1200" height="251" alt="CEPI, Center for Empowerment and Pedagogical Innovation, San Francisco Bay University">
+        <h1>Small changes to your&nbsp;teaching.<span class="br"> </span>Real difference for your&nbsp;students.</h1>
+        <p class="hero-lede">Practical trainings for SFBU faculty. Each one takes a single teaching practice and helps you apply it to a course you already teach, so the time you spend here shows up in how your students experience the course.</p>
+        <ul class="hero-facts">
+          <li>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span><b>Self-paced</b>start and stop whenever</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.3L7 22l5-2.6L17 22l-1.5-8.7"/></svg>
+            <span><b>Completion badge</b>for every training you finish</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v13H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span><b>Your own course</b>never a practice file</span>
+          </li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn" href="#feed">Browse the trainings
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M5 12l7 7 7-7"/></svg></a>
+        </div>
+      </div>
+
+      <figure class="hero-video">
+        <div class="hv-frame">
+          <video controls preload="metadata" playsinline poster="media/welcome-poster.jpg" aria-label="Welcome to CEPI Academy, a one-minute video from the Instructional Design team">
+            <source src="media/welcome.mp4" type="video/mp4">
+            <track kind="captions" src="media/welcome.vtt" srclang="en" label="English" default>
+            Your browser can't play this video.
+          </video>
+        </div>
+        <figcaption>
+          <b>Start here: a one-minute welcome</b>
+          <span>What the Academy is for, how every training runs, and what to bring. Captions on.</span>
+        </figcaption>
+        <details style="margin: 10px 2px 0;"><summary style="cursor: pointer; display: inline-block; color: #5b6678; font-size: 15px; padding: 2px 0;"><span style="text-decoration: underline;">&#9656;&nbsp;Read the transcript</span></summary><div style="border-left: 3px solid #dde3ee; padding: 6px 0 2px 14px; margin: 8px 0 0;"><p style="margin: 0; line-height: 1.7; color: #1a2131; font-size: 15.5px;">Welcome! We’re so glad you’re here. We’ve all built something for a class and wondered afterward whether it landed. CEPI Academy gives you a few practices that make it land more often. Here’s our promise. You will not spend your time on theory you never use, or on a practice file that belongs to nobody. You’ll work on your own course. You notice something, you learn one practice, you try it, and you leave with something your students will actually feel. So bring one course you care about, and one thing you’ve been meaning to fix. At the end of each training you’ll share what you changed on the reflection board, so you can see what your colleagues are trying too. And come find us whenever you want a second pair of eyes. We’d love to see what you build.</p></div></details>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap cols">
+
+    <!-- ============ FEED ============ -->
+    <div>
+
+      <h2 class="feed-h">Trainings
+        <span class="sec-note" id="count" role="status" aria-live="polite">3 trainings</span>
+      </h2>
+
+      <div class="filters" role="group" aria-label="Filter trainings">
+        <button class="fbtn" data-f="all" aria-pressed="true">All</button>
+        <button class="fbtn" data-f="available" aria-pressed="false">Available now</button>
+        <button class="fbtn" data-f="saved" aria-pressed="false">Saved</button>
+        <button class="fbtn" data-f="short" aria-pressed="false">Under an hour</button>
+      </div>
+
+      <div id="feed" role="region" aria-label="Available trainings" tabindex="-1">
+
+        <article class="post a-teal" data-id="accessibility" data-tags="available">
+          <div class="post-head">
+            <span class="av" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1.4" fill="#fff" stroke="none"/><path d="M7.5 10.5h9M12 10.5V16M12 16l-2.5 3.5M12 16l2.5 3.5"/></svg></span>
+            <span class="who"><b>Digital Accessibility</b><span>Available now</span></span>
+            <span class="fac-mini" title="Facilitated by Maria"><img src="media/facilitator-maria.jpg" alt="" aria-hidden="true"><span>with <b>Maria</b></span></span>
+            <span class="sp"></span>
+            <button class="save" aria-pressed="false" data-save="accessibility" data-name="Digital Accessibility" aria-label="Save Digital Accessibility">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg><span>Save</span>
+            </button>
+          </div>
+          <div class="media media-video">
+            <video controls preload="metadata" playsinline poster="media/preview-accessibility.jpg"
+                   aria-label="Preview of the Digital Accessibility training">
+              <source src="media/preview-accessibility.mp4" type="video/mp4">
+              <track kind="captions" src="media/preview-accessibility.vtt" srclang="en" label="English" default>
+              Your browser can't play this video.
+            </video>
+          </div>
+          <div class="post-body">
+          <p class="tr-link"><a href="media/preview-accessibility-transcript.docx" download>Transcript (Word)<span class="sr"> for the Digital Accessibility preview</span></a></p>
+            <h3>Select, create, and remediate materials every student can use</h3>
+            <p class="lede">Run the checkers, fix the structure, and write alt text that carries the teaching point. You'll work on files your own students open.</p>
+            <div class="meta">
+              <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 3 hours</span>
+              <span class="chip">8 modules</span>
+              <span class="chip">4 practice assignments</span>
+            </div>
+            <p class="badge-line"><b>To earn the badge:</b> submit two practice assignments of your choice, from four available, each scored 80% or higher. Each allows two attempts, so you can revise once with feedback.</p>
+            <div class="post-foot">
+              <a class="btn" href="https://sfbu.instructure.com/courses/2578/pages/digital-accessibility" target="_top" aria-label="Open this training: Digital Accessibility">Open this training
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+              <span class="foot-note">Examples from BAN460 weekly directions and a CS350 project brief.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post a-blue" data-id="udl" data-tags="available short">
+          <div class="post-head">
+            <span class="av" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h7M4 12h11M4 17h6"/><circle cx="18.5" cy="7" r="2"/><circle cx="18.5" cy="17" r="2"/></svg></span>
+            <span class="who"><b>UDL</b><span>Universal Design for Learning</span></span>
+            <span class="fac-mini" title="Facilitated by Maria"><img src="media/facilitator-maria.jpg" alt="" aria-hidden="true"><span>with <b>Maria</b></span></span>
+            <span class="sp"></span>
+            <button class="save" aria-pressed="false" data-save="udl" data-name="UDL" aria-label="Save UDL">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg><span>Save</span>
+            </button>
+          </div>
+          <div class="media media-video">
+            <video controls preload="metadata" playsinline poster="media/preview-udl.jpg"
+                   aria-label="Preview of the UDL training">
+              <source src="media/preview-udl.mp4" type="video/mp4">
+              <track kind="captions" src="media/preview-udl.vtt" srclang="en" label="English" default>
+              Your browser can't play this video.
+            </video>
+          </div>
+          <div class="post-body">
+          <p class="tr-link"><a href="media/preview-udl-transcript.docx" download>Transcript (Word)<span class="sr"> for the UDL preview</span></a></p>
+            <h3>Build one UDL teaching move you can use right away</h3>
+            <p class="lede">Look at your course through learner variability, spot the barriers, and work with the three principles: engagement, representation, and action and expression.</p>
+            <div class="meta">
+              <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 55 minutes</span>
+              <span class="chip">4 parts</span>
+              <span class="chip">Action Card</span>
+            </div>
+            <p class="badge-line"><b>To earn the badge:</b> collect and submit three UDL Passport words as you go, then submit one course-ready Action Card: a small improvement you can use in a course you teach.</p>
+            <div class="post-foot">
+              <a class="btn" href="https://sfbu.instructure.com/courses/2578/pages/universal-design-for-learning" target="_top" aria-label="Open this training: UDL">Open this training
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+              <span class="foot-note">Ends with an Action Card for a discussion prompt, assignment, or module page.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post a-plum" data-id="tilt" data-tags="available">
+          <div class="post-head">
+            <span class="av" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h5"/></svg></span>
+            <span class="who"><b>TILT</b><span>Transparent Assignment Design</span></span>
+            <span class="fac-mini" title="Facilitated by Andrew"><img src="media/facilitator-andrew.jpg" alt="" aria-hidden="true"><span>with <b>Andrew</b></span></span>
+            <span class="sp"></span>
+            <button class="save" aria-pressed="false" data-save="tilt" data-name="TILT" aria-label="Save TILT">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg><span>Save</span>
+            </button>
+          </div>
+          <div class="media media-video">
+            <video controls preload="metadata" playsinline poster="media/preview-tilt.jpg"
+                   aria-label="Preview of the TILT training">
+              <source src="media/preview-tilt.mp4" type="video/mp4">
+              <track kind="captions" src="media/preview-tilt.vtt" srclang="en" label="English" default>
+              Your browser can't play this video.
+            </video>
+          </div>
+          <div class="post-body">
+          <p class="tr-link"><a href="media/preview-tilt-transcript.docx" download>Transcript (Word)<span class="sr"> for the TILT preview</span></a></p>
+            <h3>Make the purpose, the task, and the criteria impossible to miss</h3>
+            <p class="lede">Study Purpose, Task, and Criteria one at a time, then bring all three to an assignment you already teach and revise it.</p>
+            <div class="meta">
+              <span class="chip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 2 hours</span>
+              <span class="chip">5 modules</span>
+              <span class="chip">Quick Check in each</span>
+            </div>
+            <p class="badge-line"><b>To earn the badge:</b> work through the five modules and their Quick Checks, then submit one assignment you teach, revised for Purpose, Task, and Criteria.</p>
+            <div class="post-foot">
+              <a class="btn" href="https://sfbu.instructure.com/courses/2578/pages/tilt-training-home" target="_top" aria-label="Open this training: TILT">Open this training
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+              <span class="foot-note">Ends with a DesignPLUS template so the revised assignment goes straight into Canvas.</span>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="empty" hidden>Nothing saved yet. Use <b>Save</b> on any training to keep it here.</p>
+      </div>
+
+    </div>
+
+    <!-- ============ RAIL ============ -->
+    <aside class="rail" aria-label="Your focus and how trainings work">
+      <section class="card">
+        <h3>How every training works</h3>
+        <p class="sub">The same five steps, in the same order.</p>
+        <ul class="steps">
+          <li><span class="n" style="background:#006271">1</span><span><b>Notice</b><span>Spot something in your own course.</span></span></li>
+          <li><span class="n" style="background:#253069">2</span><span><b>Learn</b><span>Work through the practices, explained simply.</span></span></li>
+          <li><span class="n" style="background:#513b75">3</span><span><b>Apply</b><span>Try them on your real materials.</span></span></li>
+          <li><span class="n" style="background:#006271">4</span><span><b>Submit</b><span>Turn in the work in Canvas.</span></span></li>
+          <li><span class="n" style="background:#e0af6a;color:#1b2450">5</span><span><b>Reflect</b><span>Share what you changed.</span></span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Meet your facilitators</h3>
+        <p class="sub">We build these trainings, and we are the people to email when something is unclear or when a file in your own course is giving you trouble.</p>
+        <ul class="fac">
+          <li>
+            <img class="fac-pic" src="media/facilitator-maria.jpg" alt="Maria Zapiain" loading="lazy">
+            <span class="fac-b"><b>Maria Zapiain</b><span>Senior Instructional Designer</span>
+              <a href="mailto:maria.zapiain@sfbu.edu">maria.zapiain@sfbu.edu</a></span>
+          </li>
+          <li>
+            <img class="fac-pic" src="media/facilitator-andrew.jpg" alt="Andrew Rothman" loading="lazy">
+            <span class="fac-b"><b>Andrew Rothman</b><span>Instructional Designer</span>
+              <a href="mailto:andrew.rothman@sfbu.edu">andrew.rothman@sfbu.edu</a></span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+      <details class="soon full-span">
+        <summary>Trainings in development</summary>
+        <ul class="soon-list">
+          <li>Course Mapping</li>
+          <li>Assessments That Show Student Reasoning</li>
+          <li>Write Your AI Norms into Canvas</li>
+          <li>Designing Relationship-Rich Assignments</li>
+          <li>Regular and Substantive Interaction</li>
+          <li>Active and Group Learning</li>
+          <li>Feedback and Technology with Purpose</li>
+        </ul>
+      </details>
+
+      <section class="board full-span">
+        <div class="board-in">
+          <div class="board-copy">
+            <h2 class="board-h">See what your colleagues are building</h2>
+            <p>Faculty use the reflection boards to share the changes they are making to real courses. Browse any time to see what colleagues are trying and borrow an idea.</p>
+            <p class="prompt-lead">When you finish a training, its last page links to its board. Post one or two sentences on any of these:</p>
+            <ul class="prompts">
+              <li><span>1</span>The change you made, and where</li>
+              <li><span>2</span>Why you picked that one</li>
+              <li><span>3</span>What your students did with it, if you have taught it yet</li>
+            </ul>
+            <div class="board-btns">
+              <a class="btn" href="https://bayley-boards.vercel.app/dashboard" target="_blank" rel="noopener">See the reflection boards<span class="sr"> (opens in a new tab)</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+          <div class="board-art">
+            <img src="media/reflection-board-examples-v2.png" width="760" height="1040" loading="lazy" alt="Four example posts on a reflection board. EDU16D moved the accessibility and accommodations statement to the top of the syllabus. MKT310 now lets students choose text, audio, or video for their final projects. A UDL wins checklist shows closed captions on videos, text-to-speech enabled, and accessible heading styles. MGT451 TILTed a major essay by setting out its purpose, task, and grading criteria.">
+            <p class="board-cap">Examples, not real posts. The board itself holds what colleagues have actually shared.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="help full-span">
+        <h2>Need a hand with anything?</h2>
+        <p>Email us about a training, a badge, a file that will not behave, or a practice you would like us to cover.</p>
+        <div class="two">
+          <p><b>Maria Zapiain</b>, Senior Instructional Designer<br><a href="mailto:maria.zapiain@sfbu.edu">maria.zapiain@sfbu.edu</a></p>
+          <p><b>Andrew Rothman</b>, Instructional Designer<br><a href="mailto:andrew.rothman@sfbu.edu">andrew.rothman@sfbu.edu</a></p>
+        </div>
+      </footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='cepi.academy.v1';
+  var state={saved:[],focus:{}};
+  try{ var raw=localStorage.getItem(KEY); if(raw){ state=Object.assign(state,JSON.parse(raw)); } }catch(e){}
+  function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+  /* ---- save buttons ---- */
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    var id=btn.getAttribute('data-save');
+    function paint(){
+      var on=state.saved.indexOf(id)>-1;
+      btn.setAttribute('aria-pressed',String(on));
+      btn.querySelector('span').textContent=on?'Saved':'Save';
+      var nm=btn.getAttribute('data-name')||'';
+      btn.setAttribute('aria-label',(on?'Saved: ':'Save ')+nm);
+    }
+    paint();
+    btn.addEventListener('click',function(){
+      var i=state.saved.indexOf(id);
+      if(i>-1){ state.saved.splice(i,1); } else { state.saved.push(id); }
+      persist(); paint(); applyFilter();
+    });
+  });
+
+  /* ---- filters ---- */
+  var current='all';
+  var posts=[].slice.call(document.querySelectorAll('#feed .post'));
+  var countEl=document.getElementById('count');
+  var emptyEl=document.getElementById('empty');
+  function applyFilter(){
+    var shown=0;
+    posts.forEach(function(p){
+      var tags=(p.getAttribute('data-tags')||'').split(' ');
+      var id=p.getAttribute('data-id');
+      var ok = current==='all' ? true
+             : current==='saved' ? state.saved.indexOf(id)>-1
+             : tags.indexOf(current)>-1;
+      p.hidden=!ok; if(ok){ shown++; }
+    });
+    countEl.textContent = shown===1 ? '1 training' : shown+' trainings';
+    emptyEl.hidden = !(current==='saved' && shown===0);
+  }
+  document.querySelectorAll('.fbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.fbtn').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      current=b.getAttribute('data-f');
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+
+
+  /* ---- show the poster again when a video ends ---- */
+  document.querySelectorAll('video[poster]').forEach(function(v){
+    v.addEventListener('ended',function(){
+      try{ v.load(); }catch(e){}   // rewinds and repaints the poster frame
+    });
+  });
+
+})();
+
+  /* ---------- size the Canvas frame to this page ---------- */
+  /* Canvas listens for an "lti.frameResize" postMessage and sets the height of
+     the iframe the message came from. It is Canvas-specific rather than part of
+     the LTI spec, and it is not limited to LTI launches: a plain iframe embedded
+     in a Canvas page can use it, on desktop and mobile browsers. The native
+     Canvas Student and Teacher apps ignore it, which is why the iframe keeps a
+     sensible fixed height attribute as a fallback.
+
+     We also send our own message, which does nothing unless an admin has
+     installed the listener in the account's custom JavaScript. Sending both
+     costs nothing and covers either route. */
+  (function(){
+    if (window.parent === window) return;        /* not embedded */
+    var last = 0, timer = null;
+
+    /* NOT documentElement.scrollHeight: inside a frame taller than the content
+       that returns the FRAME height, so the page can never shrink. Measure the
+       bottom-most visible element instead. */
+    function contentHeight(){
+      var max = 0, kids = document.body.children;
+      for (var i = 0; i < kids.length; i++){
+        var el = kids[i];
+        if (el.offsetParent === null) continue;  /* hidden view */
+        var b = el.getBoundingClientRect().bottom + window.scrollY;
+        if (b > max) max = b;
+      }
+      return Math.ceil(max + 28);                /* a little breathing room */
+    }
+
+    function send(){
+      var h = contentHeight();
+      if (!(h > 200 && h < 40000)) return;
+      if (Math.abs(h - last) < 8) return;        /* ignore sub-pixel noise */
+      last = h;
+      try{
+        window.parent.postMessage({ subject: 'lti.frameResize', height: h }, '*');
+        window.parent.postMessage({ source: 'cepi-academy', type: 'resize', height: h }, '*');
+      }catch(e){}
+    }
+
+    function report(){
+      clearTimeout(timer);
+      timer = setTimeout(send, 60);              /* one message per settle */
+    }
+
+    window.addEventListener('load', report);
+    window.addEventListener('resize', report);
+    window.addEventListener('hashchange', report);
+    document.addEventListener('toggle', report, true);   /* steps, accordions */
+    document.addEventListener('click',  report, true);   /* tabs, quick checks */
+    if (window.ResizeObserver){
+      new ResizeObserver(report).observe(document.body);
+    }
+    report();
+  })();
+</script>
+</body>
+</html>
